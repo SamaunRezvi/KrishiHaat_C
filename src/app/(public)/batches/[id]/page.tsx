@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CalendarDays, MapPin, Package, Tractor, Truck, Wallet } from "lucide-react";
 import Stars from "@/components/ui/Stars";
+import StorageTips from "@/components/batch/StorageTips";
 import OrderPanel from "@/components/batch/OrderPanel";
 import { api, ApiError } from "@/lib/api";
 import { formatDate, taka } from "@/lib/format";
@@ -75,6 +76,8 @@ export default async function BatchDetails({ params }: { params: Promise<{ id: s
             </div>
             <p className="mt-2 text-xs text-muted">{percent}% already pre-ordered</p>
           </div>
+
+          <StorageTips batchId={batch._id} crop={batch.cropName} />
 
           <div className="card mt-6 flex items-center gap-4 p-5">
             <span className="grid h-12 w-12 place-items-center rounded-full bg-forest-600 text-white"><Tractor className="h-6 w-6" /></span>
