@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 import Logo from "./ui/Logo";
+import ThemeToggle from "./ui/ThemeToggle";
 import { signOut } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
 import { dashboardPath, useCurrentUser } from "@/hooks/useCurrentUser";
@@ -72,6 +73,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           {loading ? (
             <div className="h-10 w-24 animate-pulse rounded-full bg-forest-100" />
           ) : user ? (
@@ -105,9 +107,10 @@ export default function Navbar() {
           )}
         </div>
 
-        <button className="rounded-lg p-2 md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
+        <div className="flex items-center gap-1 md:hidden"><ThemeToggle />
+        <button className="rounded-lg p-2" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        </button></div>
       </div>
 
       {open && (
