@@ -8,6 +8,8 @@ import Thumb from "@/components/dashboard/Thumb";
 import StatusBadge from "@/components/ui/StatusBadge";
 import EmptyState from "@/components/ui/EmptyState";
 import { TableSkeleton } from "@/components/ui/Skeleton";
+import ReviewModal from "@/components/dashboard/ReviewModal";
+import Stars from "@/components/ui/Stars";
 import { useApi } from "@/hooks/useApi";
 import { formatDate, taka } from "@/lib/format";
 import type { Order } from "@/lib/types";
@@ -15,7 +17,8 @@ import type { Order } from "@/lib/types";
 const FILTERS = ["all", "confirmed", "dispatched", "delivered", "cancelled", "failed"] as const;
 
 export default function MyOrdersPage() {
-  const { data, loading, error } = useApi<Order[]>("/orders/my");
+  const { data, loading, error, reload } = useApi<Order[]>("/orders/my");
+  const [reviewing, setReviewing] = useState<Order | null>(null);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("all");
 
   const rows = (data || []).filter((o) => filter === "all" || o.status === filter);
@@ -46,6 +49,7 @@ export default function MyOrdersPage() {
                 { header: "Harvest", cell: (o) => formatDate(o.harvestDate) },
                 { header: "Order", cell: (o) => <StatusBadge value={o.status} /> },
                 { header: "Payment", cell: (o) => <StatusBadge value={o.paymentStatus} /> },
+                { header: "Review", cell: (o) => o.rating ? <Stars value={o.rating} /> : o.status === "delivered" ? <button onClick={() => setReviewing(o)} className="btn-outline !px-3 !py-1.5 text-xs">Rate</button> : <span className="text-muted">n/a</span> },
               ]}
             />
           </div>
@@ -58,12 +62,13 @@ export default function MyOrdersPage() {
                   <div><dt className="text-xs text-muted">Total</dt><dd>{taka(o.totalAmount)}</dd></div>
                   <div><dt className="text-xs text-muted">Harvest</dt><dd>{formatDate(o.harvestDate)}</dd></div>
                 </dl>
-                <div className="mt-3 flex gap-2"><StatusBadge value={o.status} /><StatusBadge value={o.paymentStatus} /></div>
+                <div className="mt-3 flex flex-wrap items-center gap-2"><StatusBadge value={o.status} /><StatusBadge value={o.paymentStatus} />{o.rating ? <Stars value={o.rating} /> : o.status === "delivered" ? <button onClick={() => setReviewing(o)} className="btn-outline !px-3 !py-1.5 text-xs">Rate</button> : null}</div>
               </div>
             ))}
           </div>
         </>
       )}
+      <ReviewModal order={reviewing} onClose={() => setReviewing(null)} onSaved={reload} />
     </>
   );
 }
