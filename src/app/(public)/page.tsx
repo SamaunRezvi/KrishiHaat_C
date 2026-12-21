@@ -3,6 +3,7 @@ import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/home/HowItWorks";
 import CropsInSeason from "@/components/home/CropsInSeason";
 import StatsStrip, { type PublicStats } from "@/components/home/StatsStrip";
+import Testimonials from "@/components/home/Testimonials";
 import WhyFarmers from "@/components/home/WhyFarmers";
 import BatchCard from "@/components/BatchCard";
 import T from "@/i18n/T";
@@ -54,6 +55,7 @@ export default async function HomePage() {
       <HowItWorks />
       <CropsInSeason crops={crops} />
       <WhyFarmers />
+      <Testimonials />
     </>
   );
 }
