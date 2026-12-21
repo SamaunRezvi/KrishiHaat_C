@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SearchBox from "@/components/dashboard/SearchBox";
 import { toast } from "sonner";
 import PageHeader from "@/components/dashboard/PageHeader";
 import DataTable from "@/components/dashboard/DataTable";
@@ -17,7 +18,11 @@ const ROLES = ["all", "user", "operator", "admin"] as const;
 
 export default function ManageUsersPage() {
   const [role, setRole] = useState<(typeof ROLES)[number]>("all");
-  const { data, loading, error, reload } = useApi<AppUser[]>(`/admin/users${role === "all" ? "" : `?role=${role}`}`);
+  const [search, setSearch] = useState("");
+  const params = new URLSearchParams();
+  if (role !== "all") params.set("role", role);
+  if (search) params.set("search", search);
+  const { data, loading, error, reload } = useApi<AppUser[]>(`/admin/users?${params.toString()}`);
 
   async function toggle(u: AppUser) {
     try {
@@ -32,6 +37,7 @@ export default function ManageUsersPage() {
   return (
     <>
       <PageHeader title="Manage users" subtitle="Verify operators so they can post batches." />
+      <div className="mb-5"><SearchBox placeholder="Search name, email or farm" onSearch={setSearch} /></div>
       <div className="mb-5 flex flex-wrap gap-2">
         {ROLES.map((r) => (
           <button key={r} onClick={() => setRole(r)} className={`rounded-full px-4 py-1.5 text-sm font-medium capitalize ${role === r ? "bg-forest-600 text-white" : "bg-white text-forest-700 ring-1 ring-line hover:bg-forest-50"}`}>{r}</button>
