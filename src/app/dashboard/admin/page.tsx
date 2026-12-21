@@ -40,14 +40,14 @@ export default function AdminOverview() {
           <div className="card mt-8 p-5">
             <h2 className="text-lg font-semibold text-forest-900">Revenue by crop category</h2>
             {data.revenueByCategory.length ? (
-              <div className="mt-4 h-72 w-full">
+              <div className="mt-4 h-72 w-full [&_.recharts-cartesian-grid_line]:stroke-[var(--color-line)] [&_.recharts-text]:fill-[var(--color-muted)]">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.revenueByCategory}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5dfd0" />
+                    <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="category" tick={{ fontSize: 12 }} />
                     <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => `${Math.round(v / 1000)}k`} />
-                    <Tooltip formatter={(v) => taka(Number(v))} />
-                    <Bar dataKey="revenue" name="Revenue" fill="#2f7d4f" radius={[8, 8, 0, 0]} />
+                    <Tooltip formatter={(v) => taka(Number(v))} cursor={{ fill: "rgba(47,125,79,0.12)" }} contentStyle={{ background: "var(--color-card)", border: "1px solid var(--color-line)", borderRadius: 12 }} />
+                    <Bar dataKey="revenue" name="Revenue" fill="#2f7d4f" radius={[8, 8, 0, 0]} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -58,14 +58,14 @@ export default function AdminOverview() {
           <div className="card mt-6 p-5">
             <h2 className="text-lg font-semibold text-forest-900">Paid orders per month</h2>
             {data.ordersPerMonth.length ? (
-              <div className="mt-4 h-64 w-full">
+              <div className="mt-4 h-64 w-full [&_.recharts-cartesian-grid_line]:stroke-[var(--color-line)] [&_.recharts-text]:fill-[var(--color-muted)]">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.ordersPerMonth}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5dfd0" />
+                    <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="month" tick={{ fontSize: 12 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-                    <Tooltip />
-                    <Line type="monotone" dataKey="orders" name="Orders" stroke="#e89a16" strokeWidth={3} dot={{ r: 4 }} />
+                    <Tooltip contentStyle={{ background: "var(--color-card)", border: "1px solid var(--color-line)", borderRadius: 12 }} />
+                    <Line type="monotone" dataKey="orders" name="Orders" stroke="#e89a16" strokeWidth={3} dot={{ r: 4 }} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
