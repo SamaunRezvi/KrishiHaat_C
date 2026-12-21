@@ -87,17 +87,19 @@ export default function MyBatchesPage() {
             {
               header: "Actions",
               cell: (b) => (
-                <div className="flex flex-wrap items-center gap-2">
-                  <Link href={`/dashboard/operator/my-batches/${b._id}`} className="btn-ghost !px-3 !py-1.5 text-xs"><Eye className="h-4 w-4" /> Orders</Link>
+                <div className="flex min-w-[15rem] flex-col gap-2">
+                  <div className="flex items-center gap-1">
+                    <Link href={`/dashboard/operator/my-batches/${b._id}`} className="btn-ghost !px-3 !py-1.5 text-xs"><Eye className="h-4 w-4" /> Orders</Link>
+                    {b.status === "open" && <button onClick={() => setEditing(b)} className="btn-ghost !px-3 !py-1.5 text-xs"><Pencil className="h-4 w-4" /> Edit</button>}
+                    <button onClick={() => setPending({ kind: "delete", batch: b })} className="btn-ghost !px-3 !py-1.5 text-xs text-clay-500" aria-label="Delete batch"><Trash2 className="h-4 w-4" /></button>
+                  </div>
                   {b.status === "open" && (
-                    <>
-                      <button onClick={() => setEditing(b)} className="btn-ghost !px-3 !py-1.5 text-xs"><Pencil className="h-4 w-4" /> Edit</button>
+                    <div className="flex gap-2">
                       <button onClick={() => setStatus(b, "dispatched")} className="btn-primary !px-3 !py-1.5 text-xs">Mark Dispatched</button>
                       <button onClick={() => setPending({ kind: "cancel", batch: b })} className="btn-outline !px-3 !py-1.5 text-xs">Cancel Batch</button>
-                    </>
+                    </div>
                   )}
-                  {b.status === "dispatched" && <button onClick={() => setStatus(b, "delivered")} className="btn-primary !px-3 !py-1.5 text-xs">Mark Delivered</button>}
-                  <button onClick={() => setPending({ kind: "delete", batch: b })} className="btn-ghost !px-3 !py-1.5 text-xs text-clay-500" aria-label="Delete batch"><Trash2 className="h-4 w-4" /></button>
+                  {b.status === "dispatched" && <div><button onClick={() => setStatus(b, "delivered")} className="btn-primary !px-3 !py-1.5 text-xs">Mark Delivered</button></div>}
                 </div>
               ),
             },
