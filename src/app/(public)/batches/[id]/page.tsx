@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CalendarDays, MapPin, Package, Tractor, Truck, Wallet } from "lucide-react";
 import Stars from "@/components/ui/Stars";
+import RelatedBatches from "@/components/batch/RelatedBatches";
 import HarvestCountdown from "@/components/batch/HarvestCountdown";
 import StorageTips from "@/components/batch/StorageTips";
 import OrderPanel from "@/components/batch/OrderPanel";
@@ -104,6 +105,7 @@ export default async function BatchDetails({ params }: { params: Promise<{ id: s
           <OrderPanel batch={batch} />
         </aside>
       </div>
+      <RelatedBatches batch={batch} />
     </div>
   );
 }
