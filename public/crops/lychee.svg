@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="lychee">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbd5d5"/><stop offset="1" stop-color="#e57373"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="660" cy="110" r="70" fill="#fff" opacity=".25"/>
+  <path d="M0 470c120-50 250-40 380 0s280 50 420-10v140H0Z" fill="#1d5535" opacity=".35"/>
+  <path d="M0 520c150-40 300-30 450 10s240 20 350-15v85H0Z" fill="#12301f" opacity=".45"/>
+  <g transform="translate(400 290)"><circle cx="-70" cy="20" r="80" fill="#c62f3b"/><circle cx="80" cy="40" r="90" fill="#d8404b"/><circle cx="10" cy="-60" r="70" fill="#b72733"/><g fill="#f2a0a6" opacity=".55"><circle cx="-90" cy="0" r="10"/><circle cx="-50" cy="40" r="10"/><circle cx="60" cy="20" r="10"/><circle cx="110" cy="60" r="10"/><circle cx="-10" cy="-80" r="9"/></g><path d="M0-130c30-30 70-35 100-10-30 30-70 35-100 10Z" fill="#2f7d4f"/></g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="hilsa">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe8f3"/><stop offset="1" stop-color="#5aa4c4"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="660" cy="110" r="70" fill="#fff" opacity=".25"/>
+  <path d="M0 470c120-50 250-40 380 0s280 50 420-10v140H0Z" fill="#1d5535" opacity=".35"/>
+  <path d="M0 520c150-40 300-30 450 10s240 20 350-15v85H0Z" fill="#12301f" opacity=".45"/>
+  <g transform="translate(400 300)"><path d="M-170 0c60-90 170-100 250-30l90-50v160l-90-50c-80 70-190 60-250-30Z" fill="#c7d3da"/><path d="M-170 0c60-60 170-70 250-30 0 40 0 60 0 60-80 40-190 30-250-30Z" fill="#9fb1bb" opacity=".6"/><circle cx="-110" cy="-10" r="12" fill="#12301f"/><path d="M-60-50c10 30 10 70 0 100" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6" fill="none"/><path d="M0-60c10 40 10 80 0 120" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5" fill="none"/></g>
+</svg>
