@@ -29,6 +29,7 @@ export interface Batch {
   minOrderKg: number;
   deliveryCharge: number;
   status: BatchStatus;
+  farmRating?: { average: number; count: number };
   operatorName: string;
   operatorEmail: string;
   farmName: string;
@@ -56,6 +57,8 @@ export interface Order {
   status: OrderStatus;
   paymentStatus: PaymentStatus;
   tranId: string;
+  rating?: number;
+  review?: string;
   createdAt: string;
 }
 
