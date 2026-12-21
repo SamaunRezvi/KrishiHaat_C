@@ -13,13 +13,14 @@ export default function SuccessView() {
   const tranId = params.get("tranId");
   const soldOut = params.get("soldOut") === "1";
   const [order, setOrder] = useState<Order | null>(null);
-  const [error, setError] = useState("");
+  const [fetchError, setFetchError] = useState("");
+  const error = tranId ? fetchError : "No transaction found";
 
   useEffect(() => {
-    if (!tranId) return setError("No transaction found");
+    if (!tranId) return;
     api<Order>(`/orders/tran/${encodeURIComponent(tranId)}`, { auth: true })
       .then(setOrder)
-      .catch((e) => setError(errorMessage(e)));
+      .catch((e) => setFetchError(errorMessage(e)));
   }, [tranId]);
 
   return (
