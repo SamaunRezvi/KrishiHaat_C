@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import AuthShell from "@/components/auth/AuthShell";
+import PasswordInput from "@/components/auth/PasswordInput";
 import GoogleButton from "@/components/auth/GoogleButton";
 import { signUp } from "@/lib/auth-client";
 import { DISTRICTS } from "@/lib/constants";
@@ -84,7 +85,7 @@ export default function RegisterForm() {
 
         <Field id="name" label="Full name" error={errors.name}><input id="name" name="name" autoComplete="name" className="field" /></Field>
         <Field id="email" label="Email" error={errors.email}><input id="email" name="email" type="email" autoComplete="email" className="field" /></Field>
-        <Field id="password" label="Password" error={errors.password}><input id="password" name="password" type="password" autoComplete="new-password" className="field" /></Field>
+        <Field id="password" label="Password" error={errors.password}><PasswordInput id="password" name="password" autoComplete="new-password" /></Field>
         <Field id="phone" label="Phone" error={errors.phone}><input id="phone" name="phone" type="tel" autoComplete="tel" className="field" placeholder="01712345678" /></Field>
         <Field id="district" label="District" error={errors.district}>
           <select id="district" name="district" defaultValue="" className="field">
