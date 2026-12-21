@@ -46,7 +46,7 @@ export default function MyOrdersPage() {
               rowKey={(o) => o._id}
               columns={[
                 { header: "Batch", cell: (o) => (<div className="flex items-center gap-3"><Thumb src={o.image} alt={o.batchTitle} /><div className="min-w-0"><Link href={`/batches/${o.batchId}`} className="line-clamp-1 font-semibold text-forest-900 hover:underline">{o.batchTitle}</Link><p className="text-xs text-muted">{o.farmName}</p></div></div>) },
-                { header: "Kg", cell: (o) => `${o.quantityKg} kg` },
+                { header: "Kg", cell: (o) => <span className="whitespace-nowrap">{o.quantityKg} kg</span> },
                 { header: "Total", cell: (o) => taka(o.totalAmount) },
                 { header: "Harvest", cell: (o) => formatDate(o.harvestDate) },
                 { header: "Order", cell: (o) => <StatusBadge value={o.status} /> },
