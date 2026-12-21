@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import T from "@/i18n/T";
 import type { Crop } from "@/lib/types";
 
 export default function CropsInSeason({ crops }: { crops: Crop[] }) {
@@ -7,7 +8,7 @@ export default function CropsInSeason({ crops }: { crops: Crop[] }) {
   return (
     <section className="section">
       <div className="container-page">
-        <h2 className="section-title">Crops in season</h2>
+        <h2 className="section-title"><T k="home.crops.title" /></h2>
         <p className="section-sub">Every crop on the platform is listed by our admin team, so batches stay consistent and easy to compare.</p>
         <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-4">
           {crops.slice(0, 8).map((c) => (

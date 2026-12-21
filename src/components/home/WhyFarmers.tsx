@@ -1,3 +1,4 @@
+import T from "@/i18n/T";
 import { HandCoins, Leaf, ShieldCheck, Route } from "lucide-react";
 
 const POINTS = [
@@ -12,7 +13,7 @@ export default function WhyFarmers() {
     <section className="section bg-forest-900 text-white">
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <h2 className="text-3xl font-semibold sm:text-4xl">Why buy from farmers</h2>
+          <h2 className="text-3xl font-semibold sm:text-4xl"><T k="home.why.title" /></h2>
           <p className="mt-4 text-forest-100/85">
             Mangoes, lychee and fish often pass through three or four middlemen before reaching a city kitchen. Pre-orders cut that chain and give growers demand they can count on.
           </p>

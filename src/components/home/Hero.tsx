@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight, BadgeCheck, Truck, Wallet } from "lucide-react";
+import T from "@/i18n/T";
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 28 },
@@ -29,20 +30,20 @@ export default function Hero() {
       <div className="container-page relative grid items-center gap-12 pb-28 pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:pb-36 lg:pt-24">
         <div>
           <motion.p {...fade(0)} className="inline-flex items-center gap-2 rounded-full bg-forest-700 px-4 py-1.5 text-sm font-medium text-mango-400">
-            <BadgeCheck className="h-4 w-4" /> Verified farmer groups only
+            <BadgeCheck className="h-4 w-4" /> <T k="hero.badge" />
           </motion.p>
           <motion.h1 {...fade(0.1)} className="mt-6 text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">
-            Pre-order this season&apos;s harvest, <span className="text-mango-400">straight from the farmer.</span>
+            <T k="hero.title1" /> <span className="text-mango-400"><T k="hero.title2" /></span>
           </motion.h1>
           <motion.p {...fade(0.2)} className="mt-6 max-w-xl text-lg text-forest-100/90">
-            Himsagar mango, lychee, chinigura rice, wild honey and river fish. Pay before it is picked, skip the middlemen, and get it fresh at a fair price.
+            <T k="hero.sub" />
           </motion.p>
           <motion.div {...fade(0.3)} className="mt-9 flex flex-wrap gap-4">
             <Link href="/batches" className="btn-accent px-7 py-3 text-base">
-              Browse Harvests <ArrowRight className="h-4 w-4" />
+              <T k="hero.browse" /> <ArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/register" className="btn border border-white/60 px-7 py-3 text-base text-white hover:bg-white/10">
-              Sell Your Harvest
+              <T k="hero.sell" />
             </Link>
           </motion.div>
         </div>

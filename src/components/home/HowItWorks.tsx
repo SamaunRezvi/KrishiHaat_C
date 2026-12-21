@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import T from "@/i18n/T";
 import { CreditCard, PackageCheck, Scale, Search } from "lucide-react";
 
 const STEPS = [
@@ -14,8 +15,8 @@ export default function HowItWorks() {
   return (
     <section className="section bg-forest-50">
       <div className="container-page">
-        <h2 className="section-title">How KrishiHaat works</h2>
-        <p className="section-sub">Four simple steps from the field to your door.</p>
+        <h2 className="section-title"><T k="home.how.title" /></h2>
+        <p className="section-sub"><T k="home.how.sub" /></p>
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
             <motion.li

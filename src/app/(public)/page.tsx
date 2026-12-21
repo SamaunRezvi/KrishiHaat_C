@@ -4,6 +4,7 @@ import HowItWorks from "@/components/home/HowItWorks";
 import CropsInSeason from "@/components/home/CropsInSeason";
 import WhyFarmers from "@/components/home/WhyFarmers";
 import BatchCard from "@/components/BatchCard";
+import T from "@/i18n/T";
 import EmptyState from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import type { BatchPage, Crop } from "@/lib/types";
@@ -31,10 +32,10 @@ export default async function HomePage() {
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="section-title">Open harvest batches</h2>
-              <p className="section-sub">The latest harvests you can pre-order right now.</p>
+              <h2 className="section-title"><T k="home.open.title" /></h2>
+              <p className="section-sub"><T k="home.open.sub" /></p>
             </div>
-            <Link href="/batches" className="btn-outline">See all batches</Link>
+            <Link href="/batches" className="btn-outline"><T k="home.open.all" /></Link>
           </div>
           <div className="mt-10">
             {batches.length ? (
