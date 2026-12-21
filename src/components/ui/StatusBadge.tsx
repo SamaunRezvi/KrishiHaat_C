@@ -1,3 +1,5 @@
+import { Badge } from "@/components/ui/badge";
+
 const STYLES: Record<string, string> = {
   open: "bg-forest-100 text-forest-700",
   confirmed: "bg-forest-100 text-forest-700",
@@ -16,13 +18,14 @@ const STYLES: Record<string, string> = {
   unverified: "bg-mango-100 text-mango-600",
 };
 
+
 // One colour per status, used the same way in every dashboard.
 export default function StatusBadge({ value }: { value: string }) {
   const label = value.replace(/_/g, " ");
   const style = STYLES[label.toLowerCase()] || "bg-stone-100 text-stone-700";
   return (
-    <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${style}`}>
+    <Badge variant="secondary" className={`whitespace-nowrap border-transparent px-2.5 py-1 font-semibold capitalize ${style}`}>
       {label}
-    </span>
+    </Badge>
   );
 }
