@@ -1,3 +1,55 @@
-export default function Home() {
-  return <main className="container-page section">KrishiHaat</main>;
+import Link from "next/link";
+import Hero from "@/components/home/Hero";
+import HowItWorks from "@/components/home/HowItWorks";
+import CropsInSeason from "@/components/home/CropsInSeason";
+import WhyFarmers from "@/components/home/WhyFarmers";
+import BatchCard from "@/components/BatchCard";
+import EmptyState from "@/components/ui/EmptyState";
+import { api } from "@/lib/api";
+import type { BatchPage, Crop } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+async function load() {
+  try {
+    const [batches, crops] = await Promise.all([
+      api<BatchPage>("/batches?limit=6&available=true&sort=latest"),
+      api<Crop[]>("/crops?active=true"),
+    ]);
+    return { batches: batches.batches, crops };
+  } catch {
+    return { batches: [], crops: [] };
+  }
+}
+
+export default async function HomePage() {
+  const { batches, crops } = await load();
+  return (
+    <>
+      <Hero />
+      <section className="section">
+        <div className="container-page">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="section-title">Open harvest batches</h2>
+              <p className="section-sub">The latest harvests you can pre-order right now.</p>
+            </div>
+            <Link href="/batches" className="btn-outline">See all batches</Link>
+          </div>
+          <div className="mt-10">
+            {batches.length ? (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {batches.map((b, i) => <BatchCard key={b._id} batch={b} index={i} />)}
+              </div>
+            ) : (
+              <EmptyState title="No open batches yet" text="Farmers are preparing the next harvest. Check back soon." />
+            )}
+          </div>
+        </div>
+      </section>
+      <HowItWorks />
+      <CropsInSeason crops={crops} />
+      <WhyFarmers />
+    </>
+  );
 }

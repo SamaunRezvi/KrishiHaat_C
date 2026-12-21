@@ -1,0 +1,28 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Crop } from "@/lib/types";
+
+export default function CropsInSeason({ crops }: { crops: Crop[] }) {
+  if (!crops.length) return null;
+  return (
+    <section className="section">
+      <div className="container-page">
+        <h2 className="section-title">Crops in season</h2>
+        <p className="section-sub">Every crop on the platform is listed by our admin team, so batches stay consistent and easy to compare.</p>
+        <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-4">
+          {crops.slice(0, 8).map((c) => (
+            <Link key={c._id} href={`/batches?category=${encodeURIComponent(c.category)}`} className="group card overflow-hidden transition hover:shadow-lg">
+              <div className="relative h-36 w-full bg-forest-100">
+                <Image src={c.image} alt={c.name} fill sizes="(min-width:768px) 25vw, 50vw" className="object-cover transition duration-500 group-hover:scale-105" />
+              </div>
+              <div className="p-4">
+                <h3 className="text-base font-semibold text-forest-900">{c.name}</h3>
+                <p className="mt-1 text-xs text-muted">{c.category} &middot; {c.season}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
