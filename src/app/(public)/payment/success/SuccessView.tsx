@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, TriangleAlert } from "lucide-react";
+import CopyButton from "@/components/ui/CopyButton";
 import { api, errorMessage } from "@/lib/api";
 import { formatDate, taka } from "@/lib/format";
 import type { Order } from "@/lib/types";
@@ -52,7 +53,7 @@ export default function SuccessView() {
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4">
                 <dt className="text-muted">{k}</dt>
-                <dd className="break-all text-right font-medium text-forest-900">{v}</dd>
+                <dd className="break-all text-right font-medium text-forest-900">{v}{k === "Transaction ID" && <CopyButton value={v} label="Transaction ID" />}</dd>
               </div>
             ))}
           </dl>
