@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CalendarDays, MapPin, Package, Tractor, Truck, Wallet } from "lucide-react";
@@ -44,6 +45,11 @@ export default async function BatchDetails({ params }: { params: Promise<{ id: s
 
   return (
     <div className="container-page section">
+      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
+        <Link href="/batches" className="hover:text-forest-700 hover:underline">Harvest batches</Link>
+        <span className="mx-2">/</span>
+        <span className="text-forest-900">{batch.cropName}</span>
+      </nav>
       <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-forest-100">
