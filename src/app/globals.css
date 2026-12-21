@@ -3,7 +3,10 @@
 @theme inline {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), Georgia, serif;
+}
 
+/* Not "inline" on purpose, so the .dark block below can swap the values. */
+@theme {
   --color-paper: #fbf7ef;
   --color-card: #ffffff;
   --color-ink: #1d2a21;
@@ -28,6 +31,28 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Dark mode: surfaces and tints are swapped through the same tokens. */
+.dark {
+  color-scheme: dark;
+  --color-paper: #0f1a14;
+  --color-card: #17261d;
+  --color-ink: #e8f1ea;
+  --color-muted: #9fb2a6;
+  --color-line: #2a3d31;
+  --color-forest-50: #1a2c21;
+  --color-forest-100: #223a2b;
+  --color-mango-100: #3b2f12;
+}
+.dark .text-forest-900 { color: #e8f1ea; }
+.dark .text-forest-700 { color: #9bd9b1; }
+.dark .text-mango-600 { color: #f5b53f; }
+.dark .text-clay-500 { color: #f08a63; }
+.dark .bg-white { background-color: var(--color-card); }
+.dark .ring-line { --tw-ring-color: var(--color-line); }
+/* Text on a gold surface stays dark in both themes. */
+.dark .bg-mango-500, .dark .bg-mango-400 { color: #12301f; }
+.dark .bg-forest-100.text-forest-700, .dark .bg-forest-50.text-forest-700 { color: #9bd9b1; }
 
 body {
   background: var(--color-paper);
