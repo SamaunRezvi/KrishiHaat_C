@@ -1,0 +1,127 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Search, SearchX } from "lucide-react";
+import BatchCard from "@/components/BatchCard";
+import EmptyState from "@/components/ui/EmptyState";
+import Pagination from "@/components/ui/Pagination";
+import { CardGridSkeleton } from "@/components/ui/Skeleton";
+import { api, errorMessage } from "@/lib/api";
+import { CATEGORIES, DISTRICTS } from "@/lib/constants";
+import type { BatchPage } from "@/lib/types";
+
+const SORTS = [
+  { value: "latest", label: "Newest first" },
+  { value: "price-asc", label: "Price: Low to High" },
+  { value: "price-desc", label: "Price: High to Low" },
+  { value: "harvest-soonest", label: "Harvest Date: Soonest" },
+];
+
+export default function BatchesView() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const query = params.toString();
+
+  const search = params.get("search") || "";
+  const category = params.get("category") || "";
+  const district = params.get("district") || "";
+  const sort = params.get("sort") || "latest";
+  const page = Math.max(1, Number(params.get("page")) || 1);
+
+  const [text, setText] = useState(search);
+  const [data, setData] = useState<BatchPage | null>(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  // The URL is the single source of truth, so a reload keeps the same results.
+  function update(changes: Record<string, string>, keepPage = false) {
+    const next = new URLSearchParams(params.toString());
+    for (const [k, v] of Object.entries(changes)) {
+      if (v && !(k === "sort" && v === "latest")) next.set(k, v);
+      else next.delete(k);
+    }
+    if (!keepPage) next.delete("page");
+    const qs = next.toString();
+    router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }
+
+  useEffect(() => setText(search), [search]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    const q = new URLSearchParams(query);
+    q.set("limit", "9");
+    api<BatchPage>(`/batches?${q.toString()}`)
+      .then((res) => !cancelled && (setData(res), setError("")))
+      .catch((e) => !cancelled && setError(errorMessage(e)))
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [query]);
+
+  function onSearch(value: string) {
+    setText(value);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => update({ search: value.trim() }), 400);
+  }
+
+  const hasFilters = Boolean(search || category || district || sort !== "latest");
+
+  return (
+    <div>
+      <div className="card grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+          <input
+            value={text}
+            onChange={(e) => onSearch(e.target.value)}
+            placeholder="Search by batch title or crop"
+            aria-label="Search batches"
+            className="field pl-10"
+          />
+        </div>
+        <select aria-label="Category" value={category} onChange={(e) => update({ category: e.target.value })} className="field">
+          <option value="">All categories</option>
+          {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+        </select>
+        <select aria-label="District" value={district} onChange={(e) => update({ district: e.target.value })} className="field">
+          <option value="">All districts</option>
+          {DISTRICTS.map((d) => <option key={d}>{d}</option>)}
+        </select>
+        <select aria-label="Sort" value={sort} onChange={(e) => update({ sort: e.target.value })} className="field">
+          {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+        </select>
+      </div>
+
+      <div className="mt-8">
+        {loading && !data ? (
+          <CardGridSkeleton count={9} />
+        ) : error ? (
+          <EmptyState title="Could not load batches" text={error} action={<button className="btn-primary" onClick={() => router.refresh()}>Try again</button>} />
+        ) : data && data.batches.length ? (
+          <>
+            <p className="mb-4 text-sm text-muted">{data.total} batch{data.total === 1 ? "" : "es"} found</p>
+            <div className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${loading ? "opacity-60" : ""}`}>
+              {data.batches.map((b, i) => <BatchCard key={b._id} batch={b} index={i} />)}
+            </div>
+            <Pagination page={data.page} totalPages={data.totalPages} onChange={(p) => update({ page: String(p) }, true)} />
+          </>
+        ) : (
+          <div className="card flex flex-col items-center px-6 py-14 text-center">
+            <SearchX className="h-10 w-10 text-forest-500" />
+            <h3 className="mt-4 text-lg font-semibold text-forest-900">No batches match your search</h3>
+            <p className="mt-1 max-w-sm text-sm text-muted">Try a different crop, district or category.</p>
+            {hasFilters && (
+              <button className="btn-primary mt-5" onClick={() => router.push(pathname)}>Clear filters</button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
