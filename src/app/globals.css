@@ -40,47 +40,45 @@ h1, h2, h3 {
   letter-spacing: -0.01em;
 }
 
-@layer components {
-  .container-page {
+@utility container-page {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
-  .section {
+@utility section {
     @apply py-16 sm:py-20;
   }
-  .section-title {
+@utility section-title {
     @apply text-3xl font-semibold text-forest-900 sm:text-4xl;
   }
-  .section-sub {
+@utility section-sub {
     @apply mt-3 max-w-2xl text-base text-muted;
   }
-  .btn {
+@utility btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600 disabled:cursor-not-allowed disabled:opacity-55;
   }
-  .btn-primary {
+@utility btn-primary {
     @apply btn bg-forest-600 text-white hover:bg-forest-700;
   }
-  .btn-accent {
+@utility btn-accent {
     @apply btn bg-mango-500 text-forest-900 hover:bg-mango-400;
   }
-  .btn-outline {
+@utility btn-outline {
     @apply btn border border-forest-600 text-forest-700 hover:bg-forest-50;
   }
-  .btn-ghost {
+@utility btn-ghost {
     @apply btn text-forest-700 hover:bg-forest-50;
   }
-  .btn-danger {
+@utility btn-danger {
     @apply btn bg-clay-500 text-white hover:bg-red-800;
   }
-  .field {
+@utility field {
     @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-forest-500 focus:ring-2 focus:ring-forest-100 disabled:bg-paper disabled:text-muted;
   }
-  .label {
+@utility label {
     @apply mb-1.5 block text-sm font-medium text-ink;
   }
-  .error-text {
+@utility error-text {
     @apply mt-1 text-xs text-clay-500;
   }
-  .card {
+@utility card {
     @apply rounded-2xl border border-line bg-card;
   }
-}
