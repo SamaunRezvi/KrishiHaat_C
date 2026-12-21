@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { FileDown } from "lucide-react";
 import PageHeader from "@/components/dashboard/PageHeader";
 import DataTable from "@/components/dashboard/DataTable";
 import Thumb from "@/components/dashboard/Thumb";
@@ -12,6 +13,7 @@ import ReviewModal from "@/components/dashboard/ReviewModal";
 import Stars from "@/components/ui/Stars";
 import { useApi } from "@/hooks/useApi";
 import { formatDate, taka } from "@/lib/format";
+import { downloadInvoice } from "@/lib/invoice";
 import type { Order } from "@/lib/types";
 
 const FILTERS = ["all", "confirmed", "dispatched", "delivered", "cancelled", "failed"] as const;
@@ -49,6 +51,7 @@ export default function MyOrdersPage() {
                 { header: "Harvest", cell: (o) => formatDate(o.harvestDate) },
                 { header: "Order", cell: (o) => <StatusBadge value={o.status} /> },
                 { header: "Payment", cell: (o) => <StatusBadge value={o.paymentStatus} /> },
+                { header: "Invoice", cell: (o) => o.paymentStatus === "paid" ? <button onClick={() => downloadInvoice(o)} className="btn-ghost !px-3 !py-1.5 text-xs"><FileDown className="h-4 w-4" /> PDF</button> : <span className="text-muted">n/a</span> },
                 { header: "Review", cell: (o) => o.rating ? <Stars value={o.rating} /> : o.status === "delivered" ? <button onClick={() => setReviewing(o)} className="btn-outline !px-3 !py-1.5 text-xs">Rate</button> : <span className="text-muted">n/a</span> },
               ]}
             />
@@ -62,7 +65,7 @@ export default function MyOrdersPage() {
                   <div><dt className="text-xs text-muted">Total</dt><dd>{taka(o.totalAmount)}</dd></div>
                   <div><dt className="text-xs text-muted">Harvest</dt><dd>{formatDate(o.harvestDate)}</dd></div>
                 </dl>
-                <div className="mt-3 flex flex-wrap items-center gap-2"><StatusBadge value={o.status} /><StatusBadge value={o.paymentStatus} />{o.rating ? <Stars value={o.rating} /> : o.status === "delivered" ? <button onClick={() => setReviewing(o)} className="btn-outline !px-3 !py-1.5 text-xs">Rate</button> : null}</div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">{o.paymentStatus === "paid" && <button onClick={() => downloadInvoice(o)} className="btn-ghost !px-3 !py-1.5 text-xs"><FileDown className="h-4 w-4" /> Invoice</button>}<StatusBadge value={o.status} /><StatusBadge value={o.paymentStatus} />{o.rating ? <Stars value={o.rating} /> : o.status === "delivered" ? <button onClick={() => setReviewing(o)} className="btn-outline !px-3 !py-1.5 text-xs">Rate</button> : null}</div>
               </div>
             ))}
           </div>
