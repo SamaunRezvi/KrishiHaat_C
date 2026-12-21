@@ -7,15 +7,18 @@ import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 import Logo from "./ui/Logo";
 import ThemeToggle from "./ui/ThemeToggle";
+import LanguageToggle from "./ui/LanguageToggle";
+import { useLang } from "@/i18n/useLang";
+import type { Key } from "@/i18n/dictionary";
 import { signOut } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
 import { dashboardPath, useCurrentUser } from "@/hooks/useCurrentUser";
 
-const LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/batches", label: "Harvest Batches" },
-  { href: "/assistant", label: "AI Assistant" },
-  { href: "/about", label: "About" },
+const LINKS: { href: string; key: Key }[] = [
+  { href: "/", key: "nav.home" },
+  { href: "/batches", key: "nav.batches" },
+  { href: "/assistant", key: "nav.assistant" },
+  { href: "/about", key: "nav.about" },
 ];
 
 const ROLE_LABEL = { user: "User", operator: "Operator", admin: "Admin" } as const;
@@ -24,6 +27,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, role, loading } = useCurrentUser();
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -67,12 +71,13 @@ export default function Navbar() {
                 active(l.href) ? "bg-forest-100 text-forest-700" : "text-ink hover:bg-forest-50"
               }`}
             >
-              {l.label}
+              {t(l.key)}
             </Link>
           ))}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <LanguageToggle />
           <ThemeToggle />
           {loading ? (
             <div className="h-10 w-24 animate-pulse rounded-full bg-forest-100" />
@@ -91,23 +96,23 @@ export default function Navbar() {
                     </span>
                   </div>
                   <Link href={dashboardPath(role)} className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm hover:bg-forest-50">
-                    <LayoutDashboard className="h-4 w-4" /> Dashboard
+                    <LayoutDashboard className="h-4 w-4" /> {t("nav.dashboard")}
                   </Link>
                   <button onClick={logout} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-clay-500 hover:bg-red-50">
-                    <LogOut className="h-4 w-4" /> Logout
+                    <LogOut className="h-4 w-4" /> {t("nav.logout")}
                   </button>
                 </div>
               )}
             </div>
           ) : (
             <>
-              <Link href="/login" className="btn-outline">Login</Link>
-              <Link href="/register" className="btn-primary">Register</Link>
+              <Link href="/login" className="btn-outline">{t("nav.login")}</Link>
+              <Link href="/register" className="btn-primary">{t("nav.register")}</Link>
             </>
           )}
         </div>
 
-        <div className="flex items-center gap-1 md:hidden"><ThemeToggle />
+        <div className="flex items-center gap-1 md:hidden"><LanguageToggle /><ThemeToggle />
         <button className="rounded-lg p-2" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button></div>
@@ -118,7 +123,7 @@ export default function Navbar() {
           <nav className="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} className={`rounded-xl px-4 py-3 text-sm font-medium ${active(l.href) ? "bg-forest-100 text-forest-700" : ""}`}>
-                {l.label}
+                {t(l.key)}
               </Link>
             ))}
             <div className="mt-2 border-t border-line pt-3">
@@ -136,8 +141,8 @@ export default function Navbar() {
                 </>
               ) : (
                 <div className="flex gap-3 px-1">
-                  <Link href="/login" className="btn-outline flex-1">Login</Link>
-                  <Link href="/register" className="btn-primary flex-1">Register</Link>
+                  <Link href="/login" className="btn-outline flex-1">{t("nav.login")}</Link>
+                  <Link href="/register" className="btn-primary flex-1">{t("nav.register")}</Link>
                 </div>
               )}
             </div>
