@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import AuthShell from "@/components/auth/AuthShell";
+import PasswordInput from "@/components/auth/PasswordInput";
 import GoogleButton from "@/components/auth/GoogleButton";
 import { signIn } from "@/lib/auth-client";
 import { dashboardPath, useCurrentUser } from "@/hooks/useCurrentUser";
@@ -56,7 +57,7 @@ export default function LoginForm() {
         </div>
         <div>
           <label htmlFor="password" className="label">Password</label>
-          <input id="password" name="password" type="password" autoComplete="current-password" className="field" />
+          <PasswordInput id="password" name="password" autoComplete="current-password" />
           {errors.password && <p className="error-text">{errors.password}</p>}
         </div>
         <button className="btn-primary w-full" disabled={busy}>{busy ? "Logging in..." : "Login"}</button>
