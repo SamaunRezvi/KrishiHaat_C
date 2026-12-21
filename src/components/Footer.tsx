@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./ui/Logo";
+import T from "@/i18n/T";
 import { CATEGORIES } from "@/lib/constants";
 
 function XIcon() {
@@ -42,7 +43,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-mango-400">Quick links</h3>
+          <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-mango-400"><T k="footer.links" /></h3>
           <ul className="mt-4 space-y-2 text-sm">
             {[["/", "Home"], ["/batches", "Harvest Batches"], ["/assistant", "AI Assistant"], ["/about", "How it works"], ["/register", "Sell your harvest"]].map(([href, label]) => (
               <li key={href}><Link href={href} className="hover:text-white">{label}</Link></li>
@@ -50,7 +51,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-mango-400">Crop categories</h3>
+          <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-mango-400"><T k="footer.categories" /></h3>
           <ul className="mt-4 space-y-2 text-sm">
             {CATEGORIES.map((c) => (
               <li key={c}><Link href={`/batches?category=${encodeURIComponent(c)}`} className="hover:text-white">{c}</Link></li>
@@ -58,7 +59,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-mango-400">Contact</h3>
+          <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-mango-400"><T k="footer.contact" /></h3>
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0" /> hello@krishihaat.com</li>
             <li className="flex gap-2"><Phone className="mt-0.5 h-4 w-4 shrink-0" /> +880 1700 000 000</li>
