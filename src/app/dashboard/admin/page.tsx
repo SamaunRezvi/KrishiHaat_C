@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart, Bar, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { BarChart, Bar, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Boxes, Coins, UserCheck, Users } from "lucide-react";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatCard from "@/components/dashboard/StatCard";
@@ -16,6 +16,7 @@ interface Stats {
   totalBatches: number;
   totalRevenue: number;
   revenueByCategory: { category: string; revenue: number }[];
+  ordersPerMonth: { month: string; orders: number }[];
 }
 
 export default function AdminOverview() {
@@ -52,6 +53,24 @@ export default function AdminOverview() {
               </div>
             ) : (
               <p className="mt-4 text-sm text-muted">No paid orders yet, so there is nothing to chart.</p>
+            )}
+          </div>
+          <div className="card mt-6 p-5">
+            <h2 className="text-lg font-semibold text-forest-900">Paid orders per month</h2>
+            {data.ordersPerMonth.length ? (
+              <div className="mt-4 h-64 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={data.ordersPerMonth}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5dfd0" />
+                    <XAxis dataKey="month" tick={{ fontSize: 12 }} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+                    <Tooltip />
+                    <Line type="monotone" dataKey="orders" name="Orders" stroke="#e89a16" strokeWidth={3} dot={{ r: 4 }} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            ) : (
+              <p className="mt-4 text-sm text-muted">Orders will be charted by month once buyers start paying.</p>
             )}
           </div>
         </>
