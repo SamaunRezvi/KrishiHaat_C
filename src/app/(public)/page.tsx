@@ -2,6 +2,7 @@ import Link from "next/link";
 import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/home/HowItWorks";
 import CropsInSeason from "@/components/home/CropsInSeason";
+import StatsStrip, { type PublicStats } from "@/components/home/StatsStrip";
 import WhyFarmers from "@/components/home/WhyFarmers";
 import BatchCard from "@/components/BatchCard";
 import T from "@/i18n/T";
@@ -13,21 +14,23 @@ export const dynamic = "force-dynamic";
 
 async function load() {
   try {
-    const [batches, crops] = await Promise.all([
+    const [batches, crops, stats] = await Promise.all([
       api<BatchPage>("/batches?limit=6&available=true&sort=latest"),
       api<Crop[]>("/crops?active=true"),
+      api<PublicStats>("/stats").catch(() => null),
     ]);
-    return { batches: batches.batches, crops };
+    return { batches: batches.batches, crops, stats };
   } catch {
-    return { batches: [], crops: [] };
+    return { batches: [], crops: [], stats: null };
   }
 }
 
 export default async function HomePage() {
-  const { batches, crops } = await load();
+  const { batches, crops, stats } = await load();
   return (
     <>
       <Hero />
+      <StatsStrip stats={stats} />
       <section className="section">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-4">
