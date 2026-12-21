@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CalendarDays, MapPin, Package, Tractor, Truck, Wallet } from "lucide-react";
+import Stars from "@/components/ui/Stars";
 import OrderPanel from "@/components/batch/OrderPanel";
 import { api, ApiError } from "@/lib/api";
 import { formatDate, taka } from "@/lib/format";
@@ -81,6 +82,9 @@ export default async function BatchDetails({ params }: { params: Promise<{ id: s
               <p className="text-xs uppercase tracking-wide text-muted">Sold by</p>
               <p className="font-semibold text-forest-900">{batch.farmName}</p>
               <p className="text-sm text-muted">Operator {batch.operatorName} &middot; {batch.district}</p>
+              {batch.farmRating?.count ? (
+                <p className="mt-1 flex items-center gap-2 text-sm"><Stars value={batch.farmRating.average} /> {batch.farmRating.average} from {batch.farmRating.count} review{batch.farmRating.count === 1 ? "" : "s"}</p>
+              ) : null}
             </div>
           </div>
         </div>

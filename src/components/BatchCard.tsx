@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { CalendarDays, MapPin, Tractor } from "lucide-react";
 import type { Batch } from "@/lib/types";
+import Stars from "@/components/ui/Stars";
 import { formatDate, taka } from "@/lib/format";
 
 export default function BatchCard({ batch, index = 0 }: { batch: Batch; index?: number }) {
@@ -29,6 +30,16 @@ export default function BatchCard({ batch, index = 0 }: { batch: Batch; index?: 
           <li className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-forest-500" /> {batch.district}</li>
           <li className="flex items-center gap-2"><CalendarDays className="h-4 w-4 shrink-0 text-forest-500" /> Harvest {formatDate(batch.harvestDate)}</li>
           <li className="flex items-center gap-2 truncate"><Tractor className="h-4 w-4 shrink-0 text-forest-500" /> <span className="truncate">{batch.farmName}</span></li>
+          <li className="flex h-5 items-center gap-2">
+            {batch.farmRating?.count ? (
+              <>
+                <Stars value={batch.farmRating.average} />
+                <span className="text-xs">{batch.farmRating.average} ({batch.farmRating.count})</span>
+              </>
+            ) : (
+              <span className="text-xs">No reviews yet</span>
+            )}
+          </li>
         </ul>
         <div className="mt-4 flex items-end justify-between border-t border-line pt-4">
           <div>
