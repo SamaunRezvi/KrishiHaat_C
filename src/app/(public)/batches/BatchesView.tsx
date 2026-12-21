@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Search, SearchX } from "lucide-react";
+import { Search, SearchX, X } from "lucide-react";
 import BatchCard from "@/components/BatchCard";
 import EmptyState from "@/components/ui/EmptyState";
 import Pagination from "@/components/ui/Pagination";
@@ -103,6 +103,24 @@ export default function BatchesView() {
           {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
         </select>
       </div>
+
+      {hasFilters && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {[
+            search && { key: "search", label: `Search: ${search}` },
+            category && { key: "category", label: category },
+            district && { key: "district", label: district },
+            sort !== "latest" && { key: "sort", label: SORTS.find((s) => s.value === sort)?.label || sort },
+          ]
+            .filter((c): c is { key: string; label: string } => Boolean(c))
+            .map((c) => (
+              <button key={c.key} onClick={() => update({ [c.key]: "" })} className="inline-flex items-center gap-1.5 rounded-full bg-forest-100 px-3 py-1 text-xs font-semibold text-forest-700 hover:bg-forest-50" aria-label={`Remove filter ${c.label}`}>
+                {c.label} <X className="h-3.5 w-3.5" />
+              </button>
+            ))}
+          <button onClick={() => router.push(pathname)} className="text-xs font-semibold text-clay-500 hover:underline">Clear all</button>
+        </div>
+      )}
 
       <div className="mt-8">
         {loading && !data ? (
