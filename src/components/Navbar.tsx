@@ -27,10 +27,12 @@ export default function Navbar() {
   const [menu, setMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
     setOpen(false);
     setMenu(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     const close = (e: MouseEvent) => {

@@ -15,7 +15,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
 
-  useEffect(() => setMobile(false), [pathname]);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setMobile(false);
+  }
 
   // Pick up changes made elsewhere, like an admin verifying this operator.
   useEffect(() => {
