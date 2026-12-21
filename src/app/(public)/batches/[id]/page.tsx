@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CalendarDays, MapPin, Package, Tractor, Truck, Wallet } from "lucide-react";
 import Stars from "@/components/ui/Stars";
+import HarvestCountdown from "@/components/batch/HarvestCountdown";
 import StorageTips from "@/components/batch/StorageTips";
 import OrderPanel from "@/components/batch/OrderPanel";
 import { api, ApiError } from "@/lib/api";
@@ -52,6 +53,7 @@ export default async function BatchDetails({ params }: { params: Promise<{ id: s
             <p className="text-sm font-semibold uppercase tracking-wide text-mango-600">{batch.cropName} &middot; {batch.category}</p>
             <h1 className="mt-2 text-3xl font-semibold text-forest-900 sm:text-4xl">{batch.title}</h1>
             <p className="mt-4 leading-relaxed text-muted">{batch.description}</p>
+            {batch.status === "open" && <HarvestCountdown harvestDate={batch.harvestDate} />}
           </div>
 
           <dl className="mt-8 grid gap-4 sm:grid-cols-2">
