@@ -28,12 +28,10 @@ export default function BatchesView() {
   const category = params.get("category") || "";
   const district = params.get("district") || "";
   const sort = params.get("sort") || "latest";
-  const page = Math.max(1, Number(params.get("page")) || 1);
 
   const [text, setText] = useState(search);
-  const [data, setData] = useState<BatchPage | null>(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [prevSearch, setPrevSearch] = useState(search);
+  const [result, setResult] = useState<{ query: string; data: BatchPage | null; error: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // The URL is the single source of truth, so a reload keeps the same results.
@@ -48,21 +46,27 @@ export default function BatchesView() {
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
 
-  useEffect(() => setText(search), [search]);
+  // When the URL changes from outside (like Clear filters), the box follows it.
+  if (search !== prevSearch) {
+    setPrevSearch(search);
+    setText(search);
+  }
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     const q = new URLSearchParams(query);
     q.set("limit", "9");
     api<BatchPage>(`/batches?${q.toString()}`)
-      .then((res) => !cancelled && (setData(res), setError("")))
-      .catch((e) => !cancelled && setError(errorMessage(e)))
-      .finally(() => !cancelled && setLoading(false));
+      .then((data) => !cancelled && setResult({ query, data, error: "" }))
+      .catch((e) => !cancelled && setResult({ query, data: null, error: errorMessage(e) }));
     return () => {
       cancelled = true;
     };
   }, [query]);
+
+  const loading = result?.query !== query;
+  const data = result?.data ?? null;
+  const error = result && !loading ? result.error : "";
 
   function onSearch(value: string) {
     setText(value);
