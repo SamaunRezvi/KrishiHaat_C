@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SearchBox from "@/components/dashboard/SearchBox";
 import PageHeader from "@/components/dashboard/PageHeader";
 import DataTable from "@/components/dashboard/DataTable";
 import StatusBadge from "@/components/ui/StatusBadge";
@@ -14,7 +15,11 @@ const STATUSES = ["all", "VALID", "FAILED", "CANCELLED"] as const;
 
 export default function TransactionsPage() {
   const [status, setStatus] = useState<(typeof STATUSES)[number]>("all");
-  const { data, loading, error } = useApi<{ payments: Payment[]; totalRevenue: number }>(`/admin/payments${status === "all" ? "" : `?status=${status}`}`);
+  const [search, setSearch] = useState("");
+  const params = new URLSearchParams();
+  if (status !== "all") params.set("status", status);
+  if (search) params.set("search", search);
+  const { data, loading, error } = useApi<{ payments: Payment[]; totalRevenue: number }>(`/admin/payments?${params.toString()}`);
 
   return (
     <>
@@ -25,6 +30,7 @@ export default function TransactionsPage() {
           <p className="text-2xl font-bold text-forest-900">{taka(data.totalRevenue)}</p>
         </div>
       )}
+      <div className="mb-5"><SearchBox placeholder="Search transaction, buyer or crop" onSearch={setSearch} /></div>
       <div className="mb-5 flex flex-wrap gap-2">
         {STATUSES.map((s) => (
           <button key={s} onClick={() => setStatus(s)} className={`rounded-full px-4 py-1.5 text-sm font-medium ${status === s ? "bg-forest-600 text-white" : "bg-white text-forest-700 ring-1 ring-line hover:bg-forest-50"}`}>{s === "all" ? "All" : s}</button>
