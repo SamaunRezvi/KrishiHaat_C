@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { api, errorMessage } from "@/lib/api";
@@ -38,15 +38,7 @@ export default function BatchForm({ crops, initial, operator, submitLabel, onSub
   const [cropId, setCropId] = useState(initial?.cropId || "");
   const [district, setDistrict] = useState(initial?.district || "");
 
-  useEffect(() => {
-    if (initial) {
-      setDescription(initial.description);
-      setCropId(initial.cropId);
-      setDistrict(initial.district);
-    }
-  }, [initial]);
-
-  const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  const [tomorrow] = useState(() => new Date(Date.now() + 86400000).toISOString().slice(0, 10));
 
   async function writeWithAi(form: HTMLFormElement | null) {
     const crop = crops.find((c) => c._id === cropId);
