@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { db, mongoClient } from "./mongo";
+import { db } from "./mongo";
 
 const trustedOrigins = (process.env.TRUSTED_ORIGINS || process.env.BETTER_AUTH_URL || "http://localhost:3000")
   .split(",")
@@ -10,7 +10,7 @@ const trustedOrigins = (process.env.TRUSTED_ORIGINS || process.env.BETTER_AUTH_U
 const googleReady = process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET;
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db, { client: mongoClient }),
+  database: mongodbAdapter(db),
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins,
