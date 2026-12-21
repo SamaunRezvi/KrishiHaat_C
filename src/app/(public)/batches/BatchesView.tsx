@@ -7,6 +7,7 @@ import BatchCard from "@/components/BatchCard";
 import EmptyState from "@/components/ui/EmptyState";
 import Pagination from "@/components/ui/Pagination";
 import { CardGridSkeleton } from "@/components/ui/Skeleton";
+import { useLang } from "@/i18n/useLang";
 import { api, errorMessage } from "@/lib/api";
 import { CATEGORIES, DISTRICTS } from "@/lib/constants";
 import type { BatchPage } from "@/lib/types";
@@ -20,6 +21,7 @@ const SORTS = [
 
 export default function BatchesView() {
   const router = useRouter();
+  const { t } = useLang();
   const pathname = usePathname();
   const params = useSearchParams();
   const query = params.toString();
@@ -84,7 +86,7 @@ export default function BatchesView() {
           <input
             value={text}
             onChange={(e) => onSearch(e.target.value)}
-            placeholder="Search by batch title or crop"
+            placeholder={t("batches.search")}
             aria-label="Search batches"
             className="field pl-10"
           />

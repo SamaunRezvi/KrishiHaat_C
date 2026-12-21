@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { CalendarDays, MapPin, Tractor } from "lucide-react";
 import type { Batch } from "@/lib/types";
 import Stars from "@/components/ui/Stars";
+import T from "@/i18n/T";
 import { formatDate, taka } from "@/lib/format";
 
 export default function BatchCard({ batch, index = 0 }: { batch: Batch; index?: number }) {
@@ -49,7 +50,7 @@ export default function BatchCard({ batch, index = 0 }: { batch: Batch; index?: 
             {soldOut ? "No kg left" : `${batch.availableKg} kg left`}
           </p>
         </div>
-        <Link href={`/batches/${batch._id}`} className="btn-primary mt-4 w-full">View Details</Link>
+        <Link href={`/batches/${batch._id}`} className="btn-primary mt-4 w-full"><T k="batches.view" /></Link>
       </div>
     </motion.article>
   );
