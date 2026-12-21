@@ -33,6 +33,8 @@ const toDateInput = (d?: string) => (d ? new Date(d).toISOString().slice(0, 10) 
 export default function BatchForm({ crops, initial, operator, submitLabel, onSubmit }: Props) {
   const [busy, setBusy] = useState(false);
   const [aiBusy, setAiBusy] = useState(false);
+  const [priceBusy, setPriceBusy] = useState(false);
+  const [priceTip, setPriceTip] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [description, setDescription] = useState(initial?.description || "");
   const [cropId, setCropId] = useState(initial?.cropId || "");
@@ -57,6 +59,19 @@ export default function BatchForm({ crops, initial, operator, submitLabel, onSub
       toast.error(errorMessage(e));
     } finally {
       setAiBusy(false);
+    }
+  }
+
+  async function suggestPrice() {
+    if (!cropId) return toast.error("Choose a crop first");
+    setPriceBusy(true);
+    try {
+      const res = await api<{ suggestion: string }>("/ai/price", { method: "POST", auth: true, body: { cropId, district } });
+      setPriceTip(res.suggestion);
+    } catch (e) {
+      toast.error(errorMessage(e));
+    } finally {
+      setPriceBusy(false);
     }
   }
 
@@ -151,8 +166,12 @@ export default function BatchForm({ crops, initial, operator, submitLabel, onSub
         {err("totalKg")}
       </div>
       <div>
-        <label className="label" htmlFor="pricePerKg">Price per kg (BDT)</label>
+        <div className="mb-1.5 flex items-center justify-between">
+          <label className="label !mb-0" htmlFor="pricePerKg">Price per kg (BDT)</label>
+          <button type="button" onClick={suggestPrice} disabled={priceBusy} className="btn-ghost !px-3 !py-1 text-xs"><Sparkles className="h-4 w-4" /> {priceBusy ? "Thinking..." : "Suggest price"}</button>
+        </div>
         <input id="pricePerKg" name="pricePerKg" type="number" min={1} step="any" defaultValue={initial?.pricePerKg} className="field" />
+        {priceTip && <p className="mt-2 rounded-xl bg-forest-50 p-3 text-xs leading-relaxed text-forest-700">{priceTip}</p>}
         {err("pricePerKg")}
       </div>
       <div>
