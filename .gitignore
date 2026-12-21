@@ -43,6 +43,3 @@ next-env.d.ts
 # keep the template, ignore the rest
 !.env.example
 
-# tool generated notes
-AGENTS.md
-CLAUDE.md
