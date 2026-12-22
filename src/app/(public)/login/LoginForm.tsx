@@ -52,7 +52,7 @@ export default function LoginForm() {
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <div>
           <label htmlFor="email" className="label">Email</label>
-          <input id="email" name="email" type="email" autoComplete="email" className="field" placeholder="you@example.com" />
+          <input id="email" name="email" type="email" autoComplete="email" className="field" placeholder="Your email address" />
           {errors.email && <p className="error-text">{errors.email}</p>}
         </div>
         <div>
