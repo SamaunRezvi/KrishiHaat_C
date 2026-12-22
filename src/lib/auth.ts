@@ -2,8 +2,15 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { db } from "./mongo";
 
-const trustedOrigins = (process.env.TRUSTED_ORIGINS || process.env.BETTER_AUTH_URL || "http://localhost:3000")
-  .split(",")
+// Vercel exposes its own hostnames, so the deployed site is trusted without extra setup.
+const vercelHosts = [process.env.VERCEL_PROJECT_PRODUCTION_URL, process.env.VERCEL_URL]
+  .filter(Boolean)
+  .map((host) => `https://${host}`);
+
+const trustedOrigins = [
+  ...(process.env.TRUSTED_ORIGINS || process.env.BETTER_AUTH_URL || "http://localhost:3000").split(","),
+  ...vercelHosts,
+]
   .map((o) => o.trim())
   .filter(Boolean);
 
