@@ -6,6 +6,9 @@ In Bangladesh, mango, lychee, aromatic rice, honey and river fish often pass thr
 
 The REST API lives in the companion repository, [KrishiHaat_S](https://github.com/SamaunRezvi/KrishiHaat_S).
 
+- Live site: https://krishihaat-phi.vercel.app
+- Live API: https://krishihaat-s.onrender.com/api (health check at `/api/health`)
+
 ## Demo accounts
 
 Created by `npm run seed` in this repository. Testing only.
