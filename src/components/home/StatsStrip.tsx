@@ -18,17 +18,17 @@ export default function StatsStrip({ stats }: { stats: PublicStats | null }) {
   return (
     <section className="relative z-10 -mt-12">
       <div className="container-page">
-        <dl className="card grid grid-cols-2 gap-6 p-6 shadow-lg md:grid-cols-4">
+        <ul className="card grid grid-cols-2 gap-6 p-6 shadow-lg md:grid-cols-4">
           {items.map(({ icon: Icon, value, label }) => (
-            <div key={label} className="flex items-center gap-3">
+            <li key={label} className="flex items-center gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-forest-50 text-forest-600"><Icon className="h-5 w-5" /></span>
-              <div>
-                <dd className="text-xl font-bold text-forest-900">{value}</dd>
+              <dl className="flex flex-col-reverse">
                 <dt className="text-xs text-muted">{label}</dt>
-              </div>
-            </div>
+                <dd className="text-xl font-bold text-forest-900">{value}</dd>
+              </dl>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   );

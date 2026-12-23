@@ -129,6 +129,7 @@ export default function BatchesView() {
           <EmptyState title="Could not load batches" text={error} action={<button className="btn-primary" onClick={() => router.refresh()}>Try again</button>} />
         ) : data && data.batches.length ? (
           <>
+            <h2 className="sr-only">Harvest batch results</h2>
             <p className="mb-4 text-sm text-muted">{data.total} batch{data.total === 1 ? "" : "es"} found</p>
             <div className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${loading ? "opacity-60" : ""}`}>
               {data.batches.map((b, i) => <BatchCard key={b._id} batch={b} index={i} />)}
