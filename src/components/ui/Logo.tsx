@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 // A small static file is lighter than next/image for a 40px mark shown on every page.
-export function LeafMark({ className = "h-9 w-9" }: { className?: string }) {
+export function LeafMark({ className = "h-10 w-10" }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/logo-mark.webp" alt="" width={48} height={48} decoding="async" className={`${className} shrink-0 rounded-[22%] drop-shadow-sm`} />;
+  return <img src="/logo-mark.webp" alt="" width={48} height={48} decoding="async" className={`${className} shrink-0 object-contain drop-shadow-sm`} />;
 }
 
 export default function Logo({ light = false }: { light?: boolean }) {
