@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Bengali } from "next/font/google";
+import { Noto_Serif_Bengali } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const bangla = Noto_Sans_Bengali({ variable: "--font-bangla", subsets: ["bengali"] });
+// A print style serif, close to what Bangla newspapers use, to sit beside Times New Roman.
+const bangla = Noto_Serif_Bengali({ variable: "--font-bangla", subsets: ["bengali"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: { default: "KrishiHaat | Pre-order the harvest, straight from the farmer", template: "%s | KrishiHaat" },
