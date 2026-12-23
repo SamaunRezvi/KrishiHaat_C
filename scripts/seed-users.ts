@@ -15,8 +15,11 @@ interface Demo {
   farmName?: string;
 }
 
+// The admin password never lives in the repository: it comes from SEED_ADMIN_PASSWORD.
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || "";
+
 const DEMO: Demo[] = [
-  { name: "Platform Admin", email: "admin@krishihaat.com", password: "Admin@123", role: "admin", phone: "01711000001", district: "Dhaka", address: "House 24, Road 7, Dhanmondi" },
+  { name: "Platform Admin", email: "admin@krishihaat.com", password: ADMIN_PASSWORD, role: "admin", phone: "01711000001", district: "Dhaka", address: "House 24, Road 7, Dhanmondi" },
   { name: "Abdul Karim", email: "karim@krishihaat.com", password: "Karim@123", role: "operator", isVerified: true, phone: "01711000002", district: "Rajshahi", address: "Godagari, Rajshahi", farmName: "Barind Mango Growers" },
   { name: "Rahima Begum", email: "rahima@krishihaat.com", password: "Rahima@123", role: "operator", isVerified: true, phone: "01711000003", district: "Khulna", address: "Koyra, Khulna", farmName: "Sundarbans Honey Collective" },
   { name: "Matin Uddin", email: "matin@krishihaat.com", password: "Matin@123", role: "operator", isVerified: false, phone: "01711000004", district: "Dinajpur", address: "Birampur, Dinajpur", farmName: "Matin Agro Farm" },
@@ -28,6 +31,10 @@ async function main() {
   const users = db.collection("user");
   for (const d of DEMO) {
     const exists = await users.findOne({ email: d.email });
+    if (!exists && !d.password) {
+      console.log(`skipped ${d.role}: ${d.email} (set SEED_ADMIN_PASSWORD to create it)`);
+      continue;
+    }
     if (!exists) {
       await auth.api.signUpEmail({ body: { name: d.name, email: d.email, password: d.password } });
     }

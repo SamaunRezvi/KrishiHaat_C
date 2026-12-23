@@ -15,12 +15,13 @@ Created by `npm run seed` in this repository. Testing only.
 
 | Role | Email | Password |
 | :-- | :-- | :-- |
-| Admin | admin@krishihaat.com | Admin@123 |
 | Operator (verified) | karim@krishihaat.com | Karim@123 |
 | Operator (verified) | rahima@krishihaat.com | Rahima@123 |
 | Operator (not verified) | matin@krishihaat.com | Matin@123 |
 | User (buyer) | buyer@krishihaat.com | Buyer@123 |
 | User (buyer) | buyer2@krishihaat.com | Buyer@123 |
+
+The admin login is not listed here because an admin has full control of the platform. It is shared privately with reviewers.
 
 Pay with the SSLCommerz sandbox test cards or mobile banking test numbers.
 
@@ -54,7 +55,7 @@ The browser calls the KrishiHaat API only. The Gemini key stays on the server.
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript check |
 | `npm test` | Unit tests for validation, formatting and translations |
-| `npm run seed` | Create the demo accounts (needs `.env.local`) |
+| `npm run seed` | Create the demo accounts (needs `.env.local`; the admin is created only when `SEED_ADMIN_PASSWORD` is set) |
 
 ## Run it locally
 
