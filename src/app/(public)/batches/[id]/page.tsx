@@ -8,6 +8,8 @@ import RelatedBatches from "@/components/batch/RelatedBatches";
 import HarvestCountdown from "@/components/batch/HarvestCountdown";
 import StorageTips from "@/components/batch/StorageTips";
 import OrderPanel from "@/components/batch/OrderPanel";
+import { BatchTitle, CropLine, CropName } from "@/components/batch/LocalizedHeading";
+import T from "@/i18n/T";
 import { api, ApiError } from "@/lib/api";
 import { formatDate, taka } from "@/lib/format";
 import type { Batch } from "@/lib/types";
@@ -47,9 +49,9 @@ export default async function BatchDetails({ params }: { params: Promise<{ id: s
   return (
     <div className="container-page section">
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
-        <Link href="/batches" className="hover:text-forest-700 hover:underline">Harvest batches</Link>
+        <Link href="/batches" className="hover:text-forest-700 hover:underline"><T k="detail.crumb" /></Link>
         <span className="mx-2">/</span>
-        <span className="text-forest-900">{batch.cropName}</span>
+        <span className="text-forest-900"><CropName name={batch.cropName} /></span>
       </nav>
       <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
@@ -57,8 +59,8 @@ export default async function BatchDetails({ params }: { params: Promise<{ id: s
             <Image src={batch.image} alt={batch.title} fill priority sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />
           </div>
           <div className="mt-8">
-            <p className="text-sm font-semibold uppercase tracking-wide text-mango-600">{batch.cropName} &middot; {batch.category}</p>
-            <h1 className="mt-2 text-3xl font-semibold text-forest-900 sm:text-4xl">{batch.title}</h1>
+            <p className="text-sm font-semibold uppercase tracking-wide text-mango-600"><CropLine batch={batch} /></p>
+            <h1 className="mt-2 text-3xl font-semibold text-forest-900 sm:text-4xl"><BatchTitle batch={batch} /></h1>
             <p className="mt-4 leading-relaxed text-muted">{batch.description}</p>
             {batch.status === "open" && <HarvestCountdown harvestDate={batch.harvestDate} />}
           </div>

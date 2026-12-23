@@ -46,7 +46,7 @@ export default async function HomePage() {
                 {batches.map((b, i) => <BatchCard key={b._id} batch={b} index={i} />)}
               </div>
             ) : (
-              <EmptyState title="No open batches yet" text="Farmers are preparing the next harvest. Check back soon." />
+              <EmptyState title={<T k="home.empty.title" />} text={<T k="home.empty.text" />} />
             )}
           </div>
         </div>

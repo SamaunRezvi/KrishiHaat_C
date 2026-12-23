@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Sprout } from "lucide-react";
 
-export default function EmptyState({ title, text, action }: { title: string; text?: string; action?: ReactNode }) {
+export default function EmptyState({ title, text, action }: { title: ReactNode; text?: ReactNode; action?: ReactNode }) {
   return (
     <div className="card flex flex-col items-center px-6 py-14 text-center">
       <span className="grid h-14 w-14 place-items-center rounded-full bg-forest-50 text-forest-600">

@@ -1,4 +1,7 @@
+"use client";
+
 import { Leaf, MapPinned, Scale, Tractor } from "lucide-react";
+import { useLang } from "@/i18n/useLang";
 
 export interface PublicStats {
   farmGroups: number;
@@ -8,12 +11,13 @@ export interface PublicStats {
 }
 
 export default function StatsStrip({ stats }: { stats: PublicStats | null }) {
+  const { t, L } = useLang();
   if (!stats) return null;
   const items = [
-    { icon: Tractor, value: stats.farmGroups, label: "Verified farm groups" },
-    { icon: Leaf, value: stats.openBatches, label: "Open harvest batches" },
-    { icon: Scale, value: `${stats.kgPreOrdered.toLocaleString("en-US")} kg`, label: "Pre-ordered so far" },
-    { icon: MapPinned, value: stats.districts, label: "Districts supplying" },
+    { icon: Tractor, value: L.num(stats.farmGroups), label: t("stats.farms") },
+    { icon: Leaf, value: L.num(stats.openBatches), label: t("stats.open") },
+    { icon: Scale, value: `${L.num(stats.kgPreOrdered)} ${L.bn ? "কেজি" : "kg"}`, label: t("stats.kg") },
+    { icon: MapPinned, value: L.num(stats.districts), label: t("stats.districts") },
   ];
   return (
     <section className="relative z-10 -mt-12">

@@ -19,6 +19,7 @@ export interface Batch {
   cropName: string;
   category: string;
   title: string;
+  titleBn?: string;
   description: string;
   image: string;
   district: string;

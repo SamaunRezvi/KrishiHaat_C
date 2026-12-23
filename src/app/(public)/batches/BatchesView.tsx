@@ -12,16 +12,18 @@ import { api, errorMessage } from "@/lib/api";
 import { CATEGORIES, DISTRICTS } from "@/lib/constants";
 import type { BatchPage } from "@/lib/types";
 
-const SORTS = [
-  { value: "latest", label: "Newest first" },
-  { value: "price-asc", label: "Price: Low to High" },
-  { value: "price-desc", label: "Price: High to Low" },
-  { value: "harvest-soonest", label: "Harvest Date: Soonest" },
+import type { Key } from "@/i18n/dictionary";
+
+const SORTS: { value: string; label: Key }[] = [
+  { value: "latest", label: "batches.sort.latest" },
+  { value: "price-asc", label: "batches.sort.priceAsc" },
+  { value: "price-desc", label: "batches.sort.priceDesc" },
+  { value: "harvest-soonest", label: "batches.sort.harvest" },
 ];
 
 export default function BatchesView() {
   const router = useRouter();
-  const { t } = useLang();
+  const { t, L } = useLang();
   const pathname = usePathname();
   const params = useSearchParams();
   const query = params.toString();
@@ -92,25 +94,25 @@ export default function BatchesView() {
           />
         </div>
         <select aria-label="Category" value={category} onChange={(e) => update({ category: e.target.value })} className="field">
-          <option value="">All categories</option>
-          {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+          <option value="">{t("batches.allCategories")}</option>
+          {CATEGORIES.map((c) => <option key={c} value={c}>{L.category(c)}</option>)}
         </select>
         <select aria-label="District" value={district} onChange={(e) => update({ district: e.target.value })} className="field">
-          <option value="">All districts</option>
-          {DISTRICTS.map((d) => <option key={d}>{d}</option>)}
+          <option value="">{t("batches.allDistricts")}</option>
+          {DISTRICTS.map((d) => <option key={d} value={d}>{L.district(d)}</option>)}
         </select>
         <select aria-label="Sort" value={sort} onChange={(e) => update({ sort: e.target.value })} className="field">
-          {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+          {SORTS.map((s) => <option key={s.value} value={s.value}>{t(s.label)}</option>)}
         </select>
       </div>
 
       {hasFilters && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {[
-            search && { key: "search", label: `Search: ${search}` },
-            category && { key: "category", label: category },
-            district && { key: "district", label: district },
-            sort !== "latest" && { key: "sort", label: SORTS.find((s) => s.value === sort)?.label || sort },
+            search && { key: "search", label: `${t("batches.searchLabel")}: ${search}` },
+            category && { key: "category", label: L.category(category) },
+            district && { key: "district", label: L.district(district) },
+            sort !== "latest" && { key: "sort", label: t(SORTS.find((s) => s.value === sort)?.label || "batches.sort.latest") },
           ]
             .filter((c): c is { key: string; label: string } => Boolean(c))
             .map((c) => (
@@ -118,7 +120,7 @@ export default function BatchesView() {
                 {c.label} <X className="h-3.5 w-3.5" />
               </button>
             ))}
-          <button onClick={() => router.push(pathname)} className="text-xs font-semibold text-clay-500 hover:underline">Clear all</button>
+          <button onClick={() => router.push(pathname)} className="text-xs font-semibold text-clay-500 hover:underline">{t("batches.clearAll")}</button>
         </div>
       )}
 
@@ -130,7 +132,7 @@ export default function BatchesView() {
         ) : data && data.batches.length ? (
           <>
             <h2 className="sr-only">Harvest batch results</h2>
-            <p className="mb-4 text-sm text-muted">{data.total} batch{data.total === 1 ? "" : "es"} found</p>
+            <p className="mb-4 text-sm text-muted">{L.bn ? `${L.num(data.total)} ${t("batches.found")}` : `${data.total} batch${data.total === 1 ? "" : "es"} found`}</p>
             <div className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${loading ? "opacity-60" : ""}`}>
               {data.batches.map((b, i) => <BatchCard key={b._id} batch={b} index={i} />)}
             </div>
@@ -139,10 +141,10 @@ export default function BatchesView() {
         ) : (
           <div className="card flex flex-col items-center px-6 py-14 text-center">
             <SearchX className="h-10 w-10 text-forest-500" />
-            <h3 className="mt-4 text-lg font-semibold text-forest-900">No batches match your search</h3>
-            <p className="mt-1 max-w-sm text-sm text-muted">Try a different crop, district or category.</p>
+            <h3 className="mt-4 text-lg font-semibold text-forest-900">{t("batches.none.title")}</h3>
+            <p className="mt-1 max-w-sm text-sm text-muted">{t("batches.none.text")}</p>
             {hasFilters && (
-              <button className="btn-primary mt-5" onClick={() => router.push(pathname)}>Clear filters</button>
+              <button className="btn-primary mt-5" onClick={() => router.push(pathname)}>{t("batches.clear")}</button>
             )}
           </div>
         )}

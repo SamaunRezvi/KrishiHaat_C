@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { dictionary, type Key, type Lang } from "./dictionary";
+import { localize } from "./localize";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("lang-change", cb);
@@ -20,5 +21,6 @@ export function useLang() {
   }, []);
 
   const t = useCallback((key: Key) => dictionary[lang][key], [lang]);
-  return { lang, setLang, t };
+  const L = useMemo(() => localize(lang), [lang]);
+  return { lang, setLang, t, L };
 }
