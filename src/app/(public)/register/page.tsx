@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Register" };
 
 export default function RegisterPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<div className="min-h-[75vh]" />}>
       <RegisterForm />
     </Suspense>
   );
