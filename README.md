@@ -26,15 +26,15 @@ In Bangladesh, mango, lychee, aromatic rice, honey and river fish often pass thr
 - Live API: https://krishihaat-s.onrender.com/api (health check at `/api/health`)
 - REST API repository: [KrishiHaat_S](https://github.com/SamaunRezvi/KrishiHaat_S)
 
-## A tour of the farm in 3D
+## The KrishiHaat farm in 3D
 
 <div align="center">
 
-![A real 3D render of the KrishiHaat farm turning slowly: paddy field, river with a boat, mango trees, farmhouse, scarecrow, harvest basket, delivery van and crates of mango](docs/readme-3d-tour.webp)
+![A 3D render of the KrishiHaat farm: paddy field, scarecrow, harvest basket, crates of mango, a delivery van, mango trees and a farmhouse by the river](docs/readme-farm.webp)
 
 </div>
 
-The farm above is a real 3D scene built with Three.js and rendered frame by frame: the golden paddy, the river with its boat, the mango trees, the scarecrow, the harvest basket that is also the KrishiHaat mark, and the green van that carries the order to the buyer.
+A 3D scene of the platform, rendered with Three.js: the golden paddy with its scarecrow, the harvest basket that is also the KrishiHaat mark, crates of mango and the green van that carries the order to the buyer.
 
 ## Three roles, one harvest
 
