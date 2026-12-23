@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import Logo from "./ui/Logo";
 import ThemeToggle from "./ui/ThemeToggle";
 import LanguageToggle from "./ui/LanguageToggle";
+import NotificationBell from "./NotificationBell";
 import { useLang } from "@/i18n/useLang";
 import type { Key } from "@/i18n/dictionary";
 import { signOut } from "@/lib/auth-client";
@@ -82,6 +83,8 @@ export default function Navbar() {
           {loading ? (
             <div className="h-10 w-24 animate-pulse rounded-full bg-forest-100" />
           ) : user ? (
+            <>
+            <NotificationBell key={user.email} />
             <div className="relative" ref={menuRef}>
               <button onClick={() => setMenu((v) => !v)} aria-label="Open profile menu" className="block h-10 w-10 overflow-hidden rounded-full border-2 border-forest-500">
                 <Avatar name={user.name} image={user.image} />
@@ -104,6 +107,7 @@ export default function Navbar() {
                 </div>
               )}
             </div>
+            </>
           ) : (
             <>
               <Link href="/login" className="btn-outline">{t("nav.login")}</Link>
@@ -112,7 +116,7 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden"><LanguageToggle /><ThemeToggle />
+        <div className="flex items-center gap-1 lg:hidden"><LanguageToggle /><ThemeToggle />{user && <NotificationBell key={user.email} />}
         <button className="rounded-lg p-2" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button></div>

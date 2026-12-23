@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Home, LogOut, Menu } from "lucide-react";
 import { toast } from "sonner";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import NotificationBell from "@/components/NotificationBell";
 import { Avatar } from "@/components/Navbar";
 import { signOut } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
@@ -40,6 +41,7 @@ export default function Topbar({ name, image, role, onMenu }: Props) {
       </div>
       <div className="flex items-center gap-3">
         <ThemeToggle />
+        <NotificationBell key={name + role} />
         <div className="hidden text-right sm:block">
           <p className="text-sm font-semibold leading-tight text-forest-900">{name}</p>
           <span className="text-xs font-medium text-mango-600">{LABEL[role]}</span>
