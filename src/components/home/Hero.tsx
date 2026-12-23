@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BadgeCheck, ChevronDown } from "lucide-react";
 import { useLang } from "@/i18n/useLang";
 import type { Key } from "@/i18n/dictionary";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 const SLIDES = [
   { src: "/hero/paddy.jpg", en: "Golden paddy, ready for harvest", bn: "পাকা সোনালি ধান, কাটার অপেক্ষায়" },
@@ -32,6 +33,9 @@ const fade = (delay: number) => ({
 export default function Hero() {
   const { t, lang } = useLang();
   const reduce = useReducedMotion();
+  const { loggedIn, role, loading } = useCurrentUser();
+  // Selling is for farmer groups: guests are sent to register, operators to the batch form, buyers and admins see nothing.
+  const sellHref = loading ? null : !loggedIn ? "/register" : role === "operator" ? "/dashboard/operator/add-batch" : null;
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -78,9 +82,9 @@ export default function Hero() {
             <Link href="/batches" className="btn-accent px-7 py-3 text-base tiny:py-2">
               {t("hero.browse")} <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/register" className="btn border border-white/60 px-7 py-3 text-base text-white backdrop-blur hover:bg-white/10 tiny:py-2">
+            {sellHref && <Link href={sellHref} className="btn border border-white/60 px-7 py-3 text-base text-white backdrop-blur hover:bg-white/10 tiny:py-2">
               {t("hero.sell")}
-            </Link>
+            </Link>}
           </motion.div>
         </div>
 
