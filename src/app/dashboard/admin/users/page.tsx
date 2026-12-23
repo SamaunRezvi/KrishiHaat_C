@@ -24,6 +24,7 @@ export default function ManageUsersPage() {
   const { user: me } = useCurrentUser();
   // One confirm dialog serves both directions: a buyer becoming an admin, or an admin going back to a buyer.
   const [change, setChange] = useState<{ user: AppUser; to: "admin" | "user" } | null>(null);
+  const [removing, setRemoving] = useState<AppUser | null>(null);
   const [busy, setBusy] = useState(false);
   const params = new URLSearchParams();
   if (role !== "all") params.set("role", role);
@@ -56,6 +57,21 @@ export default function ManageUsersPage() {
     }
   }
 
+  async function deleteUser() {
+    if (!removing) return;
+    setBusy(true);
+    try {
+      await api(`/admin/users/${removing._id}`, { method: "DELETE", auth: true });
+      toast.success(`${removing.name} was deleted`);
+      setRemoving(null);
+      reload();
+    } catch (e) {
+      toast.error(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <>
       <PageHeader title="Manage users" subtitle="Verify operators so they can post batches. Nobody can register as an admin: give an existing buyer account admin access here, or remove it from another admin." />
@@ -75,7 +91,7 @@ export default function ManageUsersPage() {
             { header: "District", cell: (u) => u.district || "n/a" },
             { header: "Joined", cell: (u) => formatDate(u.createdAt) },
             { header: "Verification", cell: (u) => (u.role === "operator" ? <StatusBadge value={u.isVerified ? "verified" : "unverified"} /> : <span className="text-muted">n/a</span>) },
-            { header: "Action", cell: (u) => u.role === "operator" ? (
+            { header: "Action", cell: (u) => (<div className="flex flex-wrap items-center gap-2">{u.role === "operator" ? (
               <button onClick={() => toggle(u)} className={u.isVerified ? "btn-outline !px-3 !py-1.5 text-xs" : "btn-primary !px-3 !py-1.5 text-xs"}>{u.isVerified ? "Unverify" : "Verify"}</button>
             ) : u.role === "user" ? (
               <button onClick={() => setChange({ user: u, to: "admin" })} className="btn-outline !px-3 !py-1.5 text-xs">Make admin</button>
@@ -83,7 +99,10 @@ export default function ManageUsersPage() {
               <span className="text-xs text-muted">You</span>
             ) : (
               <button onClick={() => setChange({ user: u, to: "user" })} className="btn-outline !px-3 !py-1.5 text-xs !text-red-600 [.dark_&]:!text-red-400">Remove admin</button>
-            ) },
+            )}
+            {u.role !== "admin" && (
+              <button onClick={() => setRemoving(u)} className="btn-outline !px-3 !py-1.5 text-xs !text-red-600 [.dark_&]:!text-red-400">Delete</button>
+            )}</div>) },
           ]}
         />
       )}
@@ -100,6 +119,16 @@ export default function ManageUsersPage() {
         confirmLabel={change?.to === "user" ? "Remove admin" : "Make admin"}
         onConfirm={changeRole}
         onClose={() => setChange(null)}
+      />
+      <ConfirmModal
+        open={Boolean(removing)}
+        busy={busy}
+        danger
+        title={`Delete ${removing?.name}?`}
+        message={`${removing?.email} and its sign in records are removed for good. Accounts with orders, payments or batches are kept.`}
+        confirmLabel="Delete"
+        onConfirm={deleteUser}
+        onClose={() => setRemoving(null)}
       />
     </>
   );
