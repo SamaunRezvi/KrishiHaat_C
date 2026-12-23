@@ -11,6 +11,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import ConfirmModal from "@/components/ui/ConfirmModal";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { useApi } from "@/hooks/useApi";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { api, errorMessage } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import type { AppUser } from "@/lib/types";
@@ -20,7 +21,9 @@ const ROLES = ["all", "user", "operator", "admin"] as const;
 export default function ManageUsersPage() {
   const [role, setRole] = useState<(typeof ROLES)[number]>("all");
   const [search, setSearch] = useState("");
-  const [promoting, setPromoting] = useState<AppUser | null>(null);
+  const { user: me } = useCurrentUser();
+  // One confirm dialog serves both directions: a buyer becoming an admin, or an admin going back to a buyer.
+  const [change, setChange] = useState<{ user: AppUser; to: "admin" | "user" } | null>(null);
   const [busy, setBusy] = useState(false);
   const params = new URLSearchParams();
   if (role !== "all") params.set("role", role);
@@ -37,13 +40,14 @@ export default function ManageUsersPage() {
     }
   }
 
-  async function makeAdmin() {
-    if (!promoting) return;
+  async function changeRole() {
+    if (!change) return;
+    const { user: u, to } = change;
     setBusy(true);
     try {
-      await api(`/admin/users/${promoting._id}/make-admin`, { method: "PATCH", auth: true });
-      toast.success(`${promoting.name} is now an admin`);
-      setPromoting(null);
+      await api(`/admin/users/${u._id}/${to === "admin" ? "make-admin" : "remove-admin"}`, { method: "PATCH", auth: true });
+      toast.success(to === "admin" ? `${u.name} is now an admin` : `${u.name} is a buyer again`);
+      setChange(null);
       reload();
     } catch (e) {
       toast.error(errorMessage(e));
@@ -54,7 +58,7 @@ export default function ManageUsersPage() {
 
   return (
     <>
-      <PageHeader title="Manage users" subtitle="Verify operators so they can post batches. Nobody can register as an admin: give an existing buyer account admin access here." />
+      <PageHeader title="Manage users" subtitle="Verify operators so they can post batches. Nobody can register as an admin: give an existing buyer account admin access here, or remove it from another admin." />
       <div className="mb-5"><SearchBox placeholder="Search name, email or farm" onSearch={setSearch} /></div>
       <div className="mb-5 flex flex-wrap gap-2">
         {ROLES.map((r) => (
@@ -74,19 +78,28 @@ export default function ManageUsersPage() {
             { header: "Action", cell: (u) => u.role === "operator" ? (
               <button onClick={() => toggle(u)} className={u.isVerified ? "btn-outline !px-3 !py-1.5 text-xs" : "btn-primary !px-3 !py-1.5 text-xs"}>{u.isVerified ? "Unverify" : "Verify"}</button>
             ) : u.role === "user" ? (
-              <button onClick={() => setPromoting(u)} className="btn-outline !px-3 !py-1.5 text-xs">Make admin</button>
-            ) : null },
+              <button onClick={() => setChange({ user: u, to: "admin" })} className="btn-outline !px-3 !py-1.5 text-xs">Make admin</button>
+            ) : u.email === me?.email ? (
+              <span className="text-xs text-muted">You</span>
+            ) : (
+              <button onClick={() => setChange({ user: u, to: "user" })} className="btn-outline !px-3 !py-1.5 text-xs !text-red-600 [.dark_&]:!text-red-400">Remove admin</button>
+            ) },
           ]}
         />
       )}
       <ConfirmModal
-        open={Boolean(promoting)}
+        open={Boolean(change)}
         busy={busy}
-        title={`Make ${promoting?.name} an admin?`}
-        message={`${promoting?.email} will get full admin access: crops, users, all batches and transactions. Their buyer notifications are cleared.`}
-        confirmLabel="Make admin"
-        onConfirm={makeAdmin}
-        onClose={() => setPromoting(null)}
+        danger={change?.to === "user"}
+        title={change?.to === "user" ? `Remove admin access from ${change.user.name}?` : `Make ${change?.user.name} an admin?`}
+        message={
+          change?.to === "user"
+            ? `${change.user.email} goes back to a buyer account and loses the admin dashboard. Their admin notifications are cleared.`
+            : `${change?.user.email} will get full admin access: crops, users, all batches and transactions. Their buyer notifications are cleared.`
+        }
+        confirmLabel={change?.to === "user" ? "Remove admin" : "Make admin"}
+        onConfirm={changeRole}
+        onClose={() => setChange(null)}
       />
     </>
   );
