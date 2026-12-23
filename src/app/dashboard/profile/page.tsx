@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ImagePlus } from "lucide-react";
 import { toast } from "sonner";
+import PasswordCard from "@/components/dashboard/PasswordCard";
 import PageHeader from "@/components/dashboard/PageHeader";
 import { Avatar } from "@/components/Navbar";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -119,6 +120,7 @@ export default function ProfilePage() {
         </div>
         <button className="btn-primary mt-7" disabled={busy}>{busy ? "Saving..." : "Save profile"}</button>
       </form>
+      <PasswordCard email={user.email} />
     </>
   );
 }
