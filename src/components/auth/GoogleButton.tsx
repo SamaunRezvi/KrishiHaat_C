@@ -3,16 +3,12 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { signIn } from "@/lib/auth-client";
-import { SIGNUP_ROLE_COOKIE, type SignupRole } from "@/lib/signupRole";
 
-// On the register page `role` is the chosen account type; on the login page a new Google account is a buyer.
-export default function GoogleButton({ next, role = "user" }: { next: string; role?: SignupRole }) {
+export default function GoogleButton({ next }: { next: string }) {
   const [busy, setBusy] = useState(false);
 
   async function go() {
     setBusy(true);
-    const secure = location.protocol === "https:" ? "; Secure" : "";
-    document.cookie = `${SIGNUP_ROLE_COOKIE}=${role}; Max-Age=600; Path=/; SameSite=Lax${secure}`;
     const { error } = await signIn.social({ provider: "google", callbackURL: next });
     if (error) {
       toast.error(error.message || "Google login is not available right now");

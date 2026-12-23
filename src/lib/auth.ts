@@ -1,7 +1,6 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { db } from "./mongo";
-import { pickSignupRole } from "./signupRole";
 
 // Vercel exposes its own hostnames, so the deployed site is trusted without extra setup.
 const vercelHosts = [process.env.VERCEL_PROJECT_PRODUCTION_URL, process.env.VERCEL_URL]
@@ -44,9 +43,9 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (user, ctx) => {
-          const cookie = ctx?.headers?.get("cookie") ?? ctx?.request?.headers.get("cookie");
-          const role = pickSignupRole((user as { role?: string }).role, ctx?.path, cookie);
+        before: async (user) => {
+          // Only "user" or "operator" can be picked at sign up. Anything else becomes "user".
+          const role = (user as { role?: string }).role === "operator" ? "operator" : "user";
           return { data: { ...user, role, isVerified: false } };
         },
       },
