@@ -9,18 +9,10 @@ import PasswordInput from "@/components/auth/PasswordInput";
 import GoogleButton from "@/components/auth/GoogleButton";
 import { signUp } from "@/lib/auth-client";
 import { DISTRICTS } from "@/lib/constants";
+import { checkPassword, safeNext } from "@/lib/validation";
 import { dashboardPath, useCurrentUser } from "@/hooks/useCurrentUser";
 
-const safeNext = (v: string | null) => (v && v.startsWith("/") && !v.startsWith("//") ? v : "");
-
 type Errors = Partial<Record<"name" | "email" | "password" | "phone" | "district" | "farmName", string>>;
-
-export function checkPassword(p: string) {
-  if (p.length < 6) return "Use at least 6 characters";
-  if (!/[A-Z]/.test(p)) return "Add at least one uppercase letter";
-  if (!/[a-z]/.test(p)) return "Add at least one lowercase letter";
-  return "";
-}
 
 export default function RegisterForm() {
   const router = useRouter();

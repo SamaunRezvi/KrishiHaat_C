@@ -8,11 +8,9 @@ import AuthShell from "@/components/auth/AuthShell";
 import PasswordInput from "@/components/auth/PasswordInput";
 import GoogleButton from "@/components/auth/GoogleButton";
 import { signIn } from "@/lib/auth-client";
+import { safeNext } from "@/lib/validation";
 import { dashboardPath, useCurrentUser } from "@/hooks/useCurrentUser";
 import type { Role } from "@/lib/types";
-
-// Only same-site paths are accepted as the return address.
-const safeNext = (v: string | null) => (v && v.startsWith("/") && !v.startsWith("//") ? v : "");
 
 export default function LoginForm() {
   const router = useRouter();
