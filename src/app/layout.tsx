@@ -30,7 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="flex min-h-screen flex-col antialiased">
         {children}
-        <Toaster position="top-right" richColors closeButton />
+        {/* Offset below the 4rem navbar so a toast never covers the bell or the profile menu. */}
+        <Toaster position="top-right" richColors closeButton offset={{ top: 76, right: 16 }} mobileOffset={{ top: 72, left: 12, right: 12 }} />
       </body>
     </html>
   );
