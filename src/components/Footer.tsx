@@ -75,9 +75,13 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-forest-700">
-        <p className="container-page py-5 text-center text-xs text-forest-100/70">
-          &copy; {new Date().getFullYear()} KrishiHaat. All rights reserved.
-        </p>
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-forest-100/70 sm:flex-row">
+          <p>&copy; {new Date().getFullYear()} KrishiHaat. All rights reserved.</p>
+          <div className="flex gap-4">
+            <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white">Terms of Service</Link>
+          </div>
+        </div>
       </div>
     </footer>
   );
