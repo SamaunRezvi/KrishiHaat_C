@@ -96,6 +96,9 @@ export default function RegisterForm() {
         <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
       </div>
       <GoogleButton next={next || "/dashboard"} />
+      <p className="mt-2 text-center text-xs text-muted">
+        Google creates a buyer account. Farmer groups register with the form above and can add batches after an admin approves them.
+      </p>
       <p className="mt-6 text-center text-sm text-muted">
         Already registered? <Link href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-forest-700 hover:underline">Login</Link>
       </p>

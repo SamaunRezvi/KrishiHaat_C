@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
+import { ObjectId } from "mongodb";
 import { db } from "./mongo";
 
 // Vercel exposes its own hostnames, so the deployed site is trusted without extra setup.
@@ -47,6 +48,25 @@ export const auth = betterAuth({
           // Only "user" or "operator" can be picked at sign up. Anything else becomes "user".
           const role = (user as { role?: string }).role === "operator" ? "operator" : "user";
           return { data: { ...user, role, isVerified: false } };
+        },
+        after: async (user) => {
+          if ((user as { role?: string }).role !== "operator") return;
+          const farm = (user as { farmName?: string }).farmName;
+          const notice = {
+            _id: new ObjectId(),
+            type: "operator_signup",
+            title: "New operator waiting for verification",
+            message: `${user.name}${farm ? ` (${farm})` : ""} registered as a farmer group. Check and verify the account.`,
+            link: "/dashboard/admin/users",
+            read: false,
+            createdAt: new Date(),
+          };
+          try {
+            // Same shape and 50 item cap as the API server's notices.
+            await db.collection("user").updateMany({ role: "admin" }, { $push: { notifications: { $each: [notice], $position: 0, $slice: 50 } } } as never);
+          } catch (err) {
+            console.error("operator signup notice not saved", err instanceof Error ? err.message : err);
+          }
         },
       },
     },

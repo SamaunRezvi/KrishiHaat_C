@@ -8,6 +8,7 @@ import DataTable from "@/components/dashboard/DataTable";
 import { Avatar } from "@/components/Navbar";
 import StatusBadge from "@/components/ui/StatusBadge";
 import EmptyState from "@/components/ui/EmptyState";
+import ConfirmModal from "@/components/ui/ConfirmModal";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { useApi } from "@/hooks/useApi";
 import { api, errorMessage } from "@/lib/api";
@@ -19,6 +20,8 @@ const ROLES = ["all", "user", "operator", "admin"] as const;
 export default function ManageUsersPage() {
   const [role, setRole] = useState<(typeof ROLES)[number]>("all");
   const [search, setSearch] = useState("");
+  const [promoting, setPromoting] = useState<AppUser | null>(null);
+  const [busy, setBusy] = useState(false);
   const params = new URLSearchParams();
   if (role !== "all") params.set("role", role);
   if (search) params.set("search", search);
@@ -34,9 +37,24 @@ export default function ManageUsersPage() {
     }
   }
 
+  async function makeAdmin() {
+    if (!promoting) return;
+    setBusy(true);
+    try {
+      await api(`/admin/users/${promoting._id}/make-admin`, { method: "PATCH", auth: true });
+      toast.success(`${promoting.name} is now an admin`);
+      setPromoting(null);
+      reload();
+    } catch (e) {
+      toast.error(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <>
-      <PageHeader title="Manage users" subtitle="Verify operators so they can post batches." />
+      <PageHeader title="Manage users" subtitle="Verify operators so they can post batches. Nobody can register as an admin: give an existing buyer account admin access here." />
       <div className="mb-5"><SearchBox placeholder="Search name, email or farm" onSearch={setSearch} /></div>
       <div className="mb-5 flex flex-wrap gap-2">
         {ROLES.map((r) => (
@@ -55,10 +73,21 @@ export default function ManageUsersPage() {
             { header: "Verification", cell: (u) => (u.role === "operator" ? <StatusBadge value={u.isVerified ? "verified" : "unverified"} /> : <span className="text-muted">n/a</span>) },
             { header: "Action", cell: (u) => u.role === "operator" ? (
               <button onClick={() => toggle(u)} className={u.isVerified ? "btn-outline !px-3 !py-1.5 text-xs" : "btn-primary !px-3 !py-1.5 text-xs"}>{u.isVerified ? "Unverify" : "Verify"}</button>
+            ) : u.role === "user" ? (
+              <button onClick={() => setPromoting(u)} className="btn-outline !px-3 !py-1.5 text-xs">Make admin</button>
             ) : null },
           ]}
         />
       )}
+      <ConfirmModal
+        open={Boolean(promoting)}
+        busy={busy}
+        title={`Make ${promoting?.name} an admin?`}
+        message={`${promoting?.email} will get full admin access: crops, users, all batches and transactions. Their buyer notifications are cleared.`}
+        confirmLabel="Make admin"
+        onConfirm={makeAdmin}
+        onClose={() => setPromoting(null)}
+      />
     </>
   );
 }
