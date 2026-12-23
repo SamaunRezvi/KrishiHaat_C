@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Short screens (iPhone SE, phones held sideways) need a tighter hero to fit the first screen. */
+@custom-variant short (@media (max-height: 800px));
+@custom-variant tiny (@media (max-height: 500px));
+
 @theme inline {
   --font-sans: "Times New Roman", Times, var(--font-bangla), serif;
   --font-display: "Times New Roman", Times, var(--font-bangla), serif;

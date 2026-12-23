@@ -63,33 +63,33 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-900/95 via-forest-900/70 to-forest-900/25" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-forest-900/90 to-transparent" aria-hidden="true" />
 
-      <div className="container-page grid flex-1 items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="container-page grid flex-1 items-center gap-12 py-14 sm:py-20 short:py-8 tiny:py-4 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <motion.p {...fade(0)} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-mango-400 backdrop-blur">
+          <motion.p {...fade(0)} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-mango-400 backdrop-blur tiny:py-1 tiny:text-xs">
             <BadgeCheck className="h-4 w-4" /> {t("hero.badge")}
           </motion.p>
-          <motion.h1 {...fade(0.1)} className="mt-6 text-4xl font-semibold leading-[1.15] sm:text-5xl lg:text-6xl">
+          <motion.h1 {...fade(0.1)} className="mt-6 text-4xl font-semibold leading-[1.15] sm:text-5xl lg:text-6xl short:mt-4 short:text-[2rem] short:sm:text-5xl short:lg:text-5xl! tiny:mt-3 tiny:text-3xl tiny:sm:text-3xl">
             {t("hero.title1")} <span className="text-mango-400">{t("hero.title2")}</span>
           </motion.h1>
-          <motion.p {...fade(0.2)} className="mt-6 max-w-xl text-base text-white/90 sm:text-lg">
+          <motion.p {...fade(0.2)} className="mt-6 max-w-xl text-base text-white/90 sm:text-lg short:mt-4 tiny:mt-2 tiny:line-clamp-2 tiny:text-sm tiny:sm:text-sm">
             {t("hero.sub")}
           </motion.p>
-          <motion.div {...fade(0.3)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <Link href="/batches" className="btn-accent px-7 py-3 text-base">
+          <motion.div {...fade(0.3)} className="mt-9 flex flex-col gap-3 short:mt-6 tiny:mt-4 sm:flex-row sm:flex-wrap sm:gap-4">
+            <Link href="/batches" className="btn-accent px-7 py-3 text-base tiny:py-2">
               {t("hero.browse")} <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/register" className="btn border border-white/60 px-7 py-3 text-base text-white backdrop-blur hover:bg-white/10">
+            <Link href="/register" className="btn border border-white/60 px-7 py-3 text-base text-white backdrop-blur hover:bg-white/10 tiny:py-2">
               {t("hero.sell")}
             </Link>
           </motion.div>
         </div>
 
-        <motion.ul {...fade(0.35)} className="hidden gap-4 lg:grid">
+        <motion.ul {...fade(0.35)} className="hidden gap-4 short:gap-3 lg:grid">
           {CARDS.map(({ icon: Icon, title, text }, i) => (
             <motion.li
               key={title}
               whileHover={{ x: -6 }}
-              className="flex gap-4 rounded-2xl border border-white/15 bg-forest-900/45 p-5 shadow-xl backdrop-blur-md"
+              className="flex gap-4 rounded-2xl border border-white/15 bg-forest-900/45 p-5 shadow-xl short:p-4 backdrop-blur-md"
               style={{ marginLeft: `${i * 14}px` }}
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mango-500 text-forest-900"><Icon className="h-5 w-5" /></span>
@@ -102,7 +102,7 @@ export default function Hero() {
         </motion.ul>
       </div>
 
-      <div className="container-page flex items-end justify-between gap-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className="container-page flex items-end justify-between gap-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] tiny:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <p className="min-w-0 truncate text-xs text-white/75 sm:text-sm" aria-live="polite">{lang === "bn" ? slide.bn : slide.en}</p>
         <div className="flex shrink-0 items-center gap-1" role="tablist" aria-label="Slides">
           {SLIDES.map((s, i) => (
@@ -119,7 +119,7 @@ export default function Hero() {
           ))}
         </div>
       </div>
-      <ChevronDown className="pointer-events-none absolute bottom-3 left-1/2 hidden h-6 w-6 -translate-x-1/2 animate-bounce text-white/70 sm:block" aria-hidden="true" />
+      <ChevronDown className="pointer-events-none absolute bottom-3 left-1/2 hidden h-6 w-6 -translate-x-1/2 animate-bounce text-white/70 sm:block tiny:hidden" aria-hidden="true" />
     </section>
   );
 }
