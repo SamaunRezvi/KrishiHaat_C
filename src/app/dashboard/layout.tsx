@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { isSigningOut } from "@/lib/logout";
 import { usePathname, useRouter } from "next/navigation";
 import Sidebar from "@/components/dashboard/Sidebar";
 import Topbar from "@/components/dashboard/Topbar";
@@ -28,8 +29,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   useEffect(() => {
     if (loading) return;
-    if (!user) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
-    else if (pathname === "/dashboard") router.replace(dashboardPath(role));
+    if (!user) {
+      if (!isSigningOut()) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+    } else if (pathname === "/dashboard") router.replace(dashboardPath(role));
   }, [loading, user, role, pathname, router]);
 
   if (loading || !user) {

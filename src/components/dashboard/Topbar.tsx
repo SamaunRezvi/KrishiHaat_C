@@ -1,17 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Home, LogOut, Menu } from "lucide-react";
-import { toast } from "sonner";
+import { Home, Menu } from "lucide-react";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import NotificationBell from "@/components/NotificationBell";
-import { Avatar } from "@/components/Navbar";
-import { signOut } from "@/lib/auth-client";
-import { clearToken } from "@/lib/api";
+import ProfileMenu from "@/components/ProfileMenu";
 import type { Role } from "@/lib/types";
-
-const LABEL = { user: "User", operator: "Operator", admin: "Admin" } as const;
 
 interface Props {
   name: string;
@@ -21,16 +15,6 @@ interface Props {
 }
 
 export default function Topbar({ name, image, role, onMenu }: Props) {
-  const router = useRouter();
-
-  async function logout() {
-    await signOut();
-    clearToken();
-    toast.success("You are logged out");
-    router.push("/");
-    router.refresh();
-  }
-
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-paper/95 px-4 backdrop-blur sm:px-6">
       <div className="flex items-center gap-3">
@@ -42,12 +26,7 @@ export default function Topbar({ name, image, role, onMenu }: Props) {
       <div className="flex items-center gap-3">
         <ThemeToggle />
         <NotificationBell key={name + role} />
-        <div className="hidden text-right sm:block">
-          <p className="text-sm font-semibold leading-tight text-forest-900">{name}</p>
-          <span className="text-xs font-medium text-mango-600">{LABEL[role]}</span>
-        </div>
-        <span className="block h-10 w-10 overflow-hidden rounded-full border-2 border-forest-500"><Avatar name={name} image={image} /></span>
-        <button onClick={logout} className="rounded-lg p-2 text-clay-500 hover:bg-red-50" aria-label="Logout" title="Logout"><LogOut className="h-5 w-5" /></button>
+                <ProfileMenu name={name} image={image} role={role} variant="dashboard" />
       </div>
     </header>
   );

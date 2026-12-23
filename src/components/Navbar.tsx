@@ -2,17 +2,16 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
-import { toast } from "sonner";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import Logo from "./ui/Logo";
 import ThemeToggle from "./ui/ThemeToggle";
 import LanguageToggle from "./ui/LanguageToggle";
 import NotificationBell from "./NotificationBell";
+import ProfileMenu from "./ProfileMenu";
 import { useLang } from "@/i18n/useLang";
 import type { Key } from "@/i18n/dictionary";
-import { signOut } from "@/lib/auth-client";
-import { clearToken } from "@/lib/api";
+import { logout as signOutAndGoHome } from "@/lib/logout";
 import { dashboardPath, useCurrentUser } from "@/hooks/useCurrentUser";
 
 const LINKS: { href: string; key: Key }[] = [
@@ -22,40 +21,23 @@ const LINKS: { href: string; key: Key }[] = [
   { href: "/about", key: "nav.about" },
 ];
 
-const ROLE_LABEL = { user: "User", operator: "Operator", admin: "Admin" } as const;
-
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, role, loading } = useCurrentUser();
   const { t } = useLang();
   const [open, setOpen] = useState(false);
-  const [menu, setMenu] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
 
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setOpen(false);
-    setMenu(false);
   }
-
-  useEffect(() => {
-    const close = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenu(false);
-    };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, []);
 
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
-  async function logout() {
-    await signOut();
-    clearToken();
-    toast.success("You are logged out");
-    router.push("/");
-    router.refresh();
+  function logout() {
+    signOutAndGoHome(router);
   }
 
   return (
@@ -85,28 +67,7 @@ export default function Navbar() {
           ) : user ? (
             <>
             <NotificationBell key={user.email} />
-            <div className="relative" ref={menuRef}>
-              <button onClick={() => setMenu((v) => !v)} aria-label="Open profile menu" className="block h-10 w-10 overflow-hidden rounded-full border-2 border-forest-500">
-                <Avatar name={user.name} image={user.image} />
-              </button>
-              {menu && (
-                <div className="card absolute right-0 mt-3 w-64 p-2 shadow-lg">
-                  <div className="px-3 py-3">
-                    <p className="truncate font-semibold text-forest-900">{user.name}</p>
-                    <p className="truncate text-xs text-muted">{user.email}</p>
-                    <span className="mt-2 inline-flex rounded-full bg-mango-100 px-2.5 py-1 text-xs font-semibold text-mango-600">
-                      {ROLE_LABEL[role]}
-                    </span>
-                  </div>
-                  <Link href={dashboardPath(role)} className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm hover:bg-forest-50">
-                    <LayoutDashboard className="h-4 w-4" /> {t("nav.dashboard")}
-                  </Link>
-                  <button onClick={logout} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-clay-500 hover:bg-red-50">
-                    <LogOut className="h-4 w-4" /> {t("nav.logout")}
-                  </button>
-                </div>
-              )}
-            </div>
+            <ProfileMenu name={user.name} image={user.image} role={role} />
             </>
           ) : (
             <>
@@ -137,11 +98,13 @@ export default function Navbar() {
                     <span className="block h-10 w-10 overflow-hidden rounded-full"><Avatar name={user.name} image={user.image} /></span>
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold">{user.name}</p>
-                      <p className="text-xs text-muted">{ROLE_LABEL[role]}</p>
+                      <p className="text-xs text-muted">{t(`role.${role}` as Key)}</p>
                     </div>
                   </div>
-                  <Link href={dashboardPath(role)} className="block rounded-xl px-4 py-3 text-sm">Dashboard</Link>
-                  <button onClick={logout} className="block w-full rounded-xl px-4 py-3 text-left text-sm text-clay-500">Logout</button>
+                  <Link href={dashboardPath(role)} className="block rounded-xl px-4 py-3 text-sm">{t("nav.dashboard")}</Link>
+                  <Link href="/dashboard/profile" className="block rounded-xl px-4 py-3 text-sm">{t("menu.profile")}</Link>
+                  <Link href="/dashboard/profile#password" className="block rounded-xl px-4 py-3 text-sm">{t("menu.account")}</Link>
+                  <button onClick={logout} className="block w-full rounded-xl px-4 py-3 text-left text-sm text-red-600">{t("menu.signout")}</button>
                 </>
               ) : (
                 <div className="flex gap-3 px-1">
