@@ -51,6 +51,7 @@ The browser calls the KrishiHaat API only. The Gemini key stays on the server.
 | `npm run build` | Production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript check |
+| `npm test` | Unit tests for validation, formatting and translations |
 | `npm run seed` | Create the demo accounts (needs `.env.local`) |
 
 ## Run it locally
