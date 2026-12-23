@@ -10,6 +10,7 @@ import type { Batch, Crop } from "@/lib/types";
 export interface BatchPayload {
   cropId: string;
   title: string;
+  titleBn: string;
   description: string;
   image: string;
   district: string;
@@ -98,7 +99,7 @@ export default function BatchForm({ crops, initial, operator, submitLabel, onSub
     setBusy(true);
     try {
       await onSubmit({
-        cropId, title: v("title"), description: description.trim(), image: v("image"), district,
+        cropId, title: v("title"), titleBn: v("titleBn"), description: description.trim(), image: v("image"), district,
         harvestDate: v("harvestDate"), totalKg: num("totalKg"), pricePerKg: num("pricePerKg"),
         minOrderKg: num("minOrderKg"), deliveryCharge: num("deliveryCharge"),
       });
@@ -139,6 +140,11 @@ export default function BatchForm({ crops, initial, operator, submitLabel, onSub
         <label className="label" htmlFor="title">Title</label>
         <input id="title" name="title" defaultValue={initial?.title} className="field" placeholder="Rajshahi Himsagar Mango, early harvest" />
         {err("title")}
+      </div>
+      <div className="sm:col-span-2">
+        <label className="label" htmlFor="titleBn">Title in Bangla (optional)</label>
+        <input id="titleBn" name="titleBn" lang="bn" defaultValue={initial?.titleBn} maxLength={120} className="field" placeholder="রাজশাহীর হিমসাগর আম, আগাম ফলন" />
+        <p className="mt-1 text-xs text-muted">Shown when a visitor switches the site to Bangla.</p>
       </div>
       <div className="sm:col-span-2">
         <div className="mb-1.5 flex items-center justify-between">
