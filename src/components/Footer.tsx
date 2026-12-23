@@ -61,9 +61,9 @@ export default function Footer() {
         <div>
           <h2 className="font-sans text-sm font-semibold uppercase tracking-wider text-mango-400"><T k="footer.contact" /></h2>
           <ul className="mt-4 space-y-3 text-sm">
-            <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0" /> hello@krishihaat.com</li>
-            <li className="flex gap-2"><Phone className="mt-0.5 h-4 w-4 shrink-0" /> +880 1700 000 000</li>
-            <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /> House 24, Road 7, Dhanmondi, Dhaka 1209</li>
+            <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0" /> <a href="mailto:samaunrezvi9@gmail.com" className="break-all hover:text-white">samaunrezvi9@gmail.com</a></li>
+            <li className="flex gap-2"><Phone className="mt-0.5 h-4 w-4 shrink-0" /> <a href="tel:+8801722366777" className="hover:text-white">+880 1722 366777</a></li>
+            <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /> Dhaka, Bangladesh</li>
           </ul>
           <div className="mt-5 flex gap-3">
             {SOCIAL.map((s) => (
