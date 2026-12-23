@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Noto_Serif_Bengali } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -10,6 +10,15 @@ export const metadata: Metadata = {
   title: { default: "KrishiHaat | Pre-order the harvest, straight from the farmer", template: "%s | KrishiHaat" },
   description:
     "Buy mango, lychee, rice, honey and fish directly from verified farmer groups in Bangladesh before the harvest is picked.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbf7ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1a14" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
