@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HowItWorks from "@/components/home/HowItWorks";
+import { PHOTO_CREDITS } from "@/lib/photoCredits";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -36,6 +37,16 @@ export default function AboutPage() {
             <Link href="/register" className="btn-outline">Sell Your Harvest</Link>
           </div>
         </div>
+      </section>
+      <section className="container-page pb-16">
+        <h2 className="text-xl font-semibold text-forest-900">Photo credits</h2>
+        <ul className="mt-3 grid gap-1 text-sm text-muted sm:grid-cols-2">
+          {PHOTO_CREDITS.map((p) => (
+            <li key={p.crop}>
+              {p.crop}: <a href={p.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-forest-700">{p.artist}</a>, {p.license}
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
