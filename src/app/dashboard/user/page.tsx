@@ -9,7 +9,7 @@ import StatusBadge from "@/components/ui/StatusBadge";
 import EmptyState from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useApi } from "@/hooks/useApi";
-import { formatDate, taka } from "@/lib/format";
+import { formatDate, taka, titleCase } from "@/lib/format";
 import type { Order } from "@/lib/types";
 
 export default function UserOverview() {
@@ -41,7 +41,7 @@ export default function UserOverview() {
             rows={list.slice(0, 5)}
             rowKey={(o) => o._id}
             columns={[
-              { header: "Batch", cell: (o) => <span className="line-clamp-1 max-w-[18rem] font-semibold text-forest-900">{o.batchTitle}</span> },
+              { header: "Batch", cell: (o) => <span className="line-clamp-1 max-w-[18rem] font-semibold text-forest-900">{titleCase(o.batchTitle)}</span> },
               { header: "Kg", cell: (o) => `${o.quantityKg} kg` },
               { header: "Total", cell: (o) => taka(o.totalAmount) },
               { header: "Harvest", cell: (o) => formatDate(o.harvestDate) },

@@ -1,3 +1,4 @@
+import { titleCase } from "./format";
 import type { Order } from "./types";
 
 const bdt = (n: number) => `BDT ${Math.round(n).toLocaleString("en-US")}`;
@@ -52,7 +53,7 @@ export async function downloadInvoice(order: Order) {
 
   y += 46;
   doc.setFont("times", "normal");
-  doc.text(doc.splitTextToSize(order.batchTitle, 230), left + 10, y);
+  doc.text(doc.splitTextToSize(titleCase(order.batchTitle), 230), left + 10, y);
   doc.text(String(order.quantityKg), 330, y, { align: "right" });
   doc.text(bdt(order.pricePerKg), 430, y, { align: "right" });
   doc.text(bdt(order.quantityKg * order.pricePerKg), 535, y, { align: "right" });

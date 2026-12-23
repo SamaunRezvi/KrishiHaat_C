@@ -10,7 +10,7 @@ import StatusBadge from "@/components/ui/StatusBadge";
 import EmptyState from "@/components/ui/EmptyState";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { useApi } from "@/hooks/useApi";
-import { taka } from "@/lib/format";
+import { taka, titleCase } from "@/lib/format";
 import type { Batch, Order } from "@/lib/types";
 
 interface Result {
@@ -26,7 +26,7 @@ export default function BatchOrdersPage({ params }: { params: Promise<{ id: stri
   return (
     <>
       <Link href="/dashboard/operator/my-batches" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-forest-700 hover:underline"><ArrowLeft className="h-4 w-4" /> My batches</Link>
-      <PageHeader title={data ? data.batch.title : "Batch orders"} subtitle="Buyers who have paid for this batch." />
+      <PageHeader title={data ? titleCase(data.batch.title) : "Batch orders"} subtitle="Buyers who have paid for this batch." />
 
       {loading ? <TableSkeleton /> : error || !data ? <EmptyState title="Could not load this batch" text={error} /> : (
         <>

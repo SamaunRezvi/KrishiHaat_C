@@ -11,7 +11,7 @@ import OrderPanel from "@/components/batch/OrderPanel";
 import { BatchTitle, CropLine, CropName } from "@/components/batch/LocalizedHeading";
 import T from "@/i18n/T";
 import { api, ApiError } from "@/lib/api";
-import { formatDate, taka } from "@/lib/format";
+import { formatDate, taka, titleCase } from "@/lib/format";
 import type { Batch } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ async function load(id: string) {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const batch = await load(id).catch(() => null);
-  return { title: batch ? batch.title : "Batch not found" };
+  return { title: batch ? titleCase(batch.title) : "Batch not found" };
 }
 
 export default async function BatchDetails({ params }: { params: Promise<{ id: string }> }) {

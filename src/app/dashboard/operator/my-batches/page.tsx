@@ -16,7 +16,7 @@ import { TableSkeleton } from "@/components/ui/Skeleton";
 import { useApi } from "@/hooks/useApi";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { api, errorMessage } from "@/lib/api";
-import { formatDate, taka } from "@/lib/format";
+import { formatDate, taka, titleCase } from "@/lib/format";
 import type { Batch, Crop } from "@/lib/types";
 
 type Pending = { kind: "delete" | "cancel"; batch: Batch } | null;
@@ -78,7 +78,7 @@ export default function MyBatchesPage() {
           rows={data}
           rowKey={(b) => b._id}
           columns={[
-            { header: "Batch", cell: (b) => (<div className="flex items-center gap-3"><Thumb src={b.image} alt={b.title} /><span className="line-clamp-2 max-w-[14rem] font-semibold text-forest-900">{b.title}</span></div>) },
+            { header: "Batch", cell: (b) => (<div className="flex items-center gap-3"><Thumb src={b.image} alt={b.title} /><span className="line-clamp-2 max-w-[14rem] font-semibold text-forest-900">{titleCase(b.title)}</span></div>) },
             { header: "Crop", cell: (b) => b.cropName },
             { header: "Harvest", cell: (b) => formatDate(b.harvestDate) },
             { header: "Sold / Total", cell: (b) => `${b.totalKg - b.availableKg} / ${b.totalKg} kg` },

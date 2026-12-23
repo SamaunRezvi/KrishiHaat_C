@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, TriangleAlert } from "lucide-react";
 import CopyButton from "@/components/ui/CopyButton";
 import { api, errorMessage } from "@/lib/api";
-import { formatDate, taka } from "@/lib/format";
+import { formatDate, taka, titleCase } from "@/lib/format";
 import type { Order } from "@/lib/types";
 
 export default function SuccessView() {
@@ -45,7 +45,7 @@ export default function SuccessView() {
         {order && (
           <dl className="mt-6 space-y-3 rounded-xl bg-forest-50 p-5 text-left text-sm">
             {[
-              ["Batch", order.batchTitle],
+              ["Batch", titleCase(order.batchTitle)],
               ["Quantity", `${order.quantityKg} kg`],
               ["Amount", taka(order.totalAmount)],
               ["Harvest date", formatDate(order.harvestDate)],

@@ -10,7 +10,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useApi } from "@/hooks/useApi";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { formatDate, taka } from "@/lib/format";
+import { formatDate, taka, titleCase } from "@/lib/format";
 import type { Order } from "@/lib/types";
 
 interface Stats {
@@ -50,7 +50,7 @@ export default function OperatorOverview() {
             rowKey={(o) => o._id}
             columns={[
               { header: "Buyer", cell: (o) => <span className="font-semibold text-forest-900">{o.buyerName}</span> },
-              { header: "Batch", cell: (o) => <span className="line-clamp-1 max-w-[16rem]">{o.batchTitle}</span> },
+              { header: "Batch", cell: (o) => <span className="line-clamp-1 max-w-[16rem]">{titleCase(o.batchTitle)}</span> },
               { header: "Kg", cell: (o) => `${o.quantityKg} kg` },
               { header: "Amount", cell: (o) => taka(o.totalAmount) },
               { header: "Status", cell: (o) => <StatusBadge value={o.status} /> },

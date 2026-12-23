@@ -8,7 +8,7 @@ import StatusBadge from "@/components/ui/StatusBadge";
 import EmptyState from "@/components/ui/EmptyState";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { useApi } from "@/hooks/useApi";
-import { formatDate } from "@/lib/format";
+import { formatDate, titleCase } from "@/lib/format";
 import type { Batch } from "@/lib/types";
 
 const STATUSES = ["all", "open", "dispatched", "delivered", "cancelled"] as const;
@@ -30,7 +30,7 @@ export default function AdminBatchesPage() {
           rows={data}
           rowKey={(b) => b._id}
           columns={[
-            { header: "Batch", cell: (b) => (<div className="flex items-center gap-3"><Thumb src={b.image} alt={b.title} /><span className="line-clamp-2 max-w-[14rem] font-semibold text-forest-900">{b.title}</span></div>) },
+            { header: "Batch", cell: (b) => (<div className="flex items-center gap-3"><Thumb src={b.image} alt={b.title} /><span className="line-clamp-2 max-w-[14rem] font-semibold text-forest-900">{titleCase(b.title)}</span></div>) },
             { header: "Operator", cell: (b) => (<div><p>{b.operatorName}</p><p className="text-xs text-muted">{b.farmName}</p></div>) },
             { header: "Crop", cell: (b) => b.cropName },
             { header: "Harvest", cell: (b) => formatDate(b.harvestDate) },

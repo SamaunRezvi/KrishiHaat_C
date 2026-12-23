@@ -23,7 +23,7 @@ test("Bangla numbers, money and dates", () => {
 test("Bangla title falls back to English when missing", () => {
   const L = localize("bn");
   assert.equal(L.title({ title: "Jashore long brinjal", titleBn: "যশোরের লম্বা বেগুন" }), "যশোরের লম্বা বেগুন");
-  assert.equal(L.title({ title: "New batch", titleBn: "" }), "New batch");
+  assert.equal(L.title({ title: "New batch", titleBn: "" }), "New Batch");
 });
 
 test("English stays unchanged", () => {

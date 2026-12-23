@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatDate, harvestPassed, taka } from "./format";
+import { formatDate, harvestPassed, taka, titleCase } from "./format";
 import { CATEGORIES, DISTRICTS } from "./constants";
 
 test("taka rounds and prefixes the symbol", () => {
@@ -24,4 +24,11 @@ test("all 64 districts are listed once", () => {
 
 test("the six crop categories match the brief", () => {
   assert.deepEqual(CATEGORIES, ["Fruit", "Vegetable", "Rice & Grain", "Fish", "Honey & Dairy", "Spice"]);
+});
+
+test("titleCase capitalises words but keeps joining words and units small", () => {
+  assert.equal(titleCase("Jhenaidah chilli, extra hot"), "Jhenaidah Chilli, Extra Hot");
+  assert.equal(titleCase("honey from the sundarbans"), "Honey from the Sundarbans");
+  assert.equal(titleCase("the best rice, 5 kg bag"), "The Best Rice, 5 kg Bag");
+  assert.equal(titleCase("Naogaon Himsagar"), "Naogaon Himsagar");
 });

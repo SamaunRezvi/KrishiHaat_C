@@ -12,7 +12,7 @@ import { TableSkeleton } from "@/components/ui/Skeleton";
 import ReviewModal from "@/components/dashboard/ReviewModal";
 import Stars from "@/components/ui/Stars";
 import { useApi } from "@/hooks/useApi";
-import { formatDate, taka } from "@/lib/format";
+import { formatDate, taka, titleCase } from "@/lib/format";
 import { downloadInvoice } from "@/lib/invoice";
 import type { Order } from "@/lib/types";
 
@@ -45,7 +45,7 @@ export default function MyOrdersPage() {
               rows={rows}
               rowKey={(o) => o._id}
               columns={[
-                { header: "Batch", cell: (o) => (<div className="flex items-center gap-3"><Thumb src={o.image} alt={o.batchTitle} /><div className="min-w-0"><Link href={`/batches/${o.batchId}`} className="line-clamp-1 font-semibold text-forest-900 hover:underline">{o.batchTitle}</Link><p className="text-xs text-muted">{o.farmName}</p></div></div>) },
+                { header: "Batch", cell: (o) => (<div className="flex items-center gap-3"><Thumb src={o.image} alt={o.batchTitle} /><div className="min-w-0"><Link href={`/batches/${o.batchId}`} className="line-clamp-1 font-semibold text-forest-900 hover:underline">{titleCase(o.batchTitle)}</Link><p className="text-xs text-muted">{o.farmName}</p></div></div>) },
                 { header: "Kg", cell: (o) => <span className="whitespace-nowrap">{o.quantityKg} kg</span> },
                 { header: "Total", cell: (o) => taka(o.totalAmount) },
                 { header: "Harvest", cell: (o) => formatDate(o.harvestDate) },
@@ -59,7 +59,7 @@ export default function MyOrdersPage() {
           <div className="grid gap-4 md:hidden">
             {rows.map((o) => (
               <div key={o._id} className="card p-4">
-                <div className="flex gap-3"><Thumb src={o.image} alt={o.batchTitle} /><div><p className="font-semibold text-forest-900">{o.batchTitle}</p><p className="text-xs text-muted">{o.farmName}</p></div></div>
+                <div className="flex gap-3"><Thumb src={o.image} alt={o.batchTitle} /><div><p className="font-semibold text-forest-900">{titleCase(o.batchTitle)}</p><p className="text-xs text-muted">{o.farmName}</p></div></div>
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div><dt className="text-xs text-muted">Quantity</dt><dd>{o.quantityKg} kg</dd></div>
                   <div><dt className="text-xs text-muted">Total</dt><dd>{taka(o.totalAmount)}</dd></div>

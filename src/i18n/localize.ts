@@ -1,5 +1,6 @@
 import { CATEGORIES_BN, CROPS_BN, DISTRICTS_BN, MONTHS_BN, bnDigits, seasonBn } from "./bnData";
 import type { Lang } from "./dictionary";
+import { titleCase } from "@/lib/format";
 
 // Formatting helpers that follow the chosen language. English output matches the rest of the site.
 export function localize(lang: Lang) {
@@ -19,6 +20,6 @@ export function localize(lang: Lang) {
     category: (name: string) => (bn && CATEGORIES_BN[name]) || name,
     district: (name: string) => (bn && DISTRICTS_BN[name]) || name,
     season: (s: string) => (bn ? seasonBn(s) : s),
-    title: (b: { title: string; titleBn?: string }) => (bn && b.titleBn) || b.title,
+    title: (b: { title: string; titleBn?: string }) => (bn && b.titleBn) || titleCase(b.title),
   };
 }
