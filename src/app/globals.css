@@ -66,6 +66,9 @@ html {
 .dark .text-forest-700 { color: #9bd9b1; }
 .dark .text-mango-600 { color: #f5b53f; }
 .dark .text-clay-500 { color: #f08a63; }
+.dark .section-title { color: #e8f1ea; }
+.dark .btn-outline, .dark .btn-ghost { color: #9bd9b1; }
+.dark .btn-outline:hover, .dark .btn-ghost:hover { background-color: #1a2c21; }
 .dark .bg-white { background-color: var(--color-card); }
 .dark .bg-forest-50, .dark .hover\:bg-forest-50:hover { background-color: #1a2c21; }
 .dark .bg-forest-100, .dark .hover\:bg-forest-100:hover { background-color: #223a2b; }
