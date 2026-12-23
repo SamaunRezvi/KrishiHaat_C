@@ -20,7 +20,7 @@ export default function StatsStrip({ stats }: { stats: PublicStats | null }) {
     { icon: MapPinned, value: L.num(stats.districts), label: t("stats.districts") },
   ];
   return (
-    <section className="relative z-10 -mt-12">
+    <section className="relative z-10 pt-12 sm:pt-16">
       <div className="container-page">
         <ul className="card grid grid-cols-2 gap-6 p-6 shadow-lg md:grid-cols-4">
           {items.map(({ icon: Icon, value, label }) => (
