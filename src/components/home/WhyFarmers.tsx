@@ -1,12 +1,12 @@
 import T from "@/i18n/T";
 import type { Key } from "@/i18n/dictionary";
-import { HandCoins, Leaf, ShieldCheck, Route } from "lucide-react";
+import Image from "next/image";
 
-const POINTS: { icon: typeof Leaf; title: Key; text: Key }[] = [
-  { icon: HandCoins, title: "why.1.title", text: "why.1.text" },
-  { icon: Route, title: "why.2.title", text: "why.2.text" },
-  { icon: Leaf, title: "why.3.title", text: "why.3.text" },
-  { icon: ShieldCheck, title: "why.4.title", text: "why.4.text" },
+const POINTS: { photo: string; title: Key; text: Key }[] = [
+  { photo: "/home/village-market.jpg", title: "why.1.title", text: "why.1.text" },
+  { photo: "/home/farmer-harvest.jpg", title: "why.2.title", text: "why.2.text" },
+  { photo: "/home/tomatoes.jpg", title: "why.3.title", text: "why.3.text" },
+  { photo: "/home/field-workers.jpg", title: "why.4.title", text: "why.4.text" },
 ];
 
 export default function WhyFarmers() {
@@ -20,11 +20,15 @@ export default function WhyFarmers() {
           </p>
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
-          {POINTS.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-2xl border border-forest-700 bg-forest-700/40 p-6">
-              <Icon className="h-7 w-7 text-mango-400" />
-              <h3 className="mt-4 font-sans text-base font-semibold"><T k={title} /></h3>
-              <p className="mt-2 text-sm text-forest-100/80"><T k={text} /></p>
+          {POINTS.map(({ photo, title, text }) => (
+            <div key={title} className="overflow-hidden rounded-2xl border border-forest-700 bg-forest-700/40">
+              <div className="relative h-36">
+                <Image src={photo} alt="" fill sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <div className="p-6">
+                <h3 className="font-sans text-base font-semibold"><T k={title} /></h3>
+                <p className="mt-2 text-sm text-forest-100/80"><T k={text} /></p>
+              </div>
             </div>
           ))}
         </div>

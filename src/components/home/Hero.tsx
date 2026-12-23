@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BadgeCheck, ChevronDown, Truck, Wallet } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronDown } from "lucide-react";
 import { useLang } from "@/i18n/useLang";
 import type { Key } from "@/i18n/dictionary";
 
@@ -17,10 +17,10 @@ const SLIDES = [
 ];
 const SLIDE_MS = 6000;
 
-const CARDS: { icon: typeof Wallet; title: Key; text: Key }[] = [
-  { icon: Wallet, title: "hero.card1.title", text: "hero.card1.text" },
-  { icon: BadgeCheck, title: "hero.card2.title", text: "hero.card2.text" },
-  { icon: Truck, title: "hero.card3.title", text: "hero.card3.text" },
+const CARDS: { photo: string; title: Key; text: Key }[] = [
+  { photo: "/home/farmer-smile.jpg", title: "hero.card1.title", text: "hero.card1.text" },
+  { photo: "/home/field-river.jpg", title: "hero.card2.title", text: "hero.card2.text" },
+  { photo: "/home/van-rider.jpg", title: "hero.card3.title", text: "hero.card3.text" },
 ];
 
 const fade = (delay: number) => ({
@@ -85,14 +85,14 @@ export default function Hero() {
         </div>
 
         <motion.ul {...fade(0.35)} className="hidden gap-4 short:gap-3 lg:grid">
-          {CARDS.map(({ icon: Icon, title, text }, i) => (
+          {CARDS.map(({ photo, title, text }, i) => (
             <motion.li
               key={title}
               whileHover={{ x: -6 }}
               className="flex gap-4 rounded-2xl border border-white/15 bg-forest-900/45 p-5 shadow-xl short:p-4 backdrop-blur-md"
               style={{ marginLeft: `${i * 14}px` }}
             >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mango-500 text-forest-900"><Icon className="h-5 w-5" /></span>
+              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-mango-400/70"><Image src={photo} alt="" fill sizes="56px" className="object-cover" /></span>
               <div>
                 <h2 className="font-sans text-base font-semibold">{t(title)}</h2>
                 <p className="mt-1 text-sm text-white/80">{t(text)}</p>
