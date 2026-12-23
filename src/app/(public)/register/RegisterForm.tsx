@@ -95,7 +95,10 @@ export default function RegisterForm() {
       <div className="my-5 flex items-center gap-3 text-xs text-muted">
         <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
       </div>
-      <GoogleButton next={next || "/dashboard"} />
+      <GoogleButton next={next || "/dashboard"} role={accountType} />
+      <p className="mt-2 text-center text-xs text-muted">
+        Google sign up creates a {accountType === "operator" ? "farmer group (operator)" : "buyer"} account. An existing account keeps its type.
+      </p>
       <p className="mt-6 text-center text-sm text-muted">
         Already registered? <Link href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-forest-700 hover:underline">Login</Link>
       </p>
