@@ -62,7 +62,7 @@ export default function Navbar() {
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Logo />
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {LINKS.map((l) => (
             <Link
               key={l.href}
@@ -76,7 +76,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <LanguageToggle />
           <ThemeToggle />
           {loading ? (
@@ -112,14 +112,14 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-1 md:hidden"><LanguageToggle /><ThemeToggle />
+        <div className="flex items-center gap-1 lg:hidden"><LanguageToggle /><ThemeToggle />
         <button className="rounded-lg p-2" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button></div>
       </div>
 
       {open && (
-        <div className="border-t border-line bg-paper md:hidden">
+        <div className="border-t border-line bg-paper lg:hidden">
           <nav className="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} className={`rounded-xl px-4 py-3 text-sm font-medium ${active(l.href) ? "bg-forest-100 text-forest-700" : ""}`}>
