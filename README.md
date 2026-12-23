@@ -1,4 +1,4 @@
-![KrishiHaat animated banner: a 3D farm island with a paddy field, mango trees, a harvest basket and a delivery van, beside the four order steps](docs/readme-hero.svg)
+![KrishiHaat animated banner: a 3D farm island with a paddy field, mango trees, a scarecrow, a harvest basket and a delivery van, beside the four order steps](docs/readme-hero.svg)
 
 <div align="center">
 
@@ -14,7 +14,7 @@
 
 **VERIFIED FARMER GROUPS** · **PRE-ORDER IN KG** · **SSLCOMMERZ PAYMENTS** · **GEMINI AI HELP** · **BANGLA AND ENGLISH**
 
-[![Next.js, React, TypeScript, Tailwind CSS, MongoDB, Vercel](https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,mongodb,vercel&theme=dark)](https://skillicons.dev)
+[![Next.js, React, TypeScript, Tailwind CSS](https://skillicons.dev/icons?i=nextjs,react,ts,tailwind&theme=dark)](https://skillicons.dev)
 
 </div>
 
@@ -30,11 +30,11 @@ In Bangladesh, mango, lychee, aromatic rice, honey and river fish often pass thr
 
 <div align="center">
 
-![A real 3D render of the KrishiHaat farm turning slowly: paddy field, river with a boat, mango trees, farmhouse, harvest basket, delivery van and crates of mango](docs/readme-3d-tour.webp)
+![A real 3D render of the KrishiHaat farm turning slowly: paddy field, river with a boat, mango trees, farmhouse, scarecrow, harvest basket, delivery van and crates of mango](docs/readme-3d-tour.webp)
 
 </div>
 
-The farm above is a real 3D scene built with Three.js and rendered frame by frame: the golden paddy, the river with its boat, the mango trees, the harvest basket that is also the KrishiHaat mark, and the green van that carries the order to the buyer. The four floating pins stand for the four steps of an order.
+The farm above is a real 3D scene built with Three.js and rendered frame by frame: the golden paddy, the river with its boat, the mango trees, the scarecrow, the harvest basket that is also the KrishiHaat mark, and the green van that carries the order to the buyer.
 
 ## Three roles, one harvest
 
