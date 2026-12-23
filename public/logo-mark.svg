@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="kh-bg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f7d4f"/>
+      <stop offset="1" stop-color="#0f2e1f"/>
+    </linearGradient>
+    <linearGradient id="kh-gold" x1="12" y1="8" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.55" stop-color="#f5b53f"/>
+      <stop offset="1" stop-color="#d98a12"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="13" fill="url(#kh-bg)"/>
+  <rect x="2.5" y="2.5" width="43" height="43" rx="10.5" fill="none" stroke="#f5b53f" stroke-opacity="0.35" stroke-width="0.8"/>
+  <path d="M24 29.5V11" stroke="url(#kh-gold)" stroke-width="1.8" stroke-linecap="round"/>
+  <g fill="url(#kh-gold)">
+    <path transform="translate(24 9.4)" d="M0 -3.4Q1.9 0 0 3.4Q-1.9 0 0 -3.4Z"/>
+    <path transform="translate(20.7 14) rotate(-38)" d="M-3.4 0Q0 -1.9 3.4 0Q0 1.9 -3.4 0Z"/>
+    <path transform="translate(27.3 14) rotate(38)" d="M-3.4 0Q0 -1.9 3.4 0Q0 1.9 -3.4 0Z"/>
+    <path transform="translate(20.5 19) rotate(-38)" d="M-3.6 0Q0 -2 3.6 0Q0 2 -3.6 0Z"/>
+    <path transform="translate(27.5 19) rotate(38)" d="M-3.6 0Q0 -2 3.6 0Q0 2 -3.6 0Z"/>
+    <path transform="translate(20.4 24) rotate(-38)" d="M-3.7 0Q0 -2.05 3.7 0Q0 2.05 -3.7 0Z"/>
+    <path transform="translate(27.6 24) rotate(38)" d="M-3.7 0Q0 -2.05 3.7 0Q0 2.05 -3.7 0Z"/>
+    <rect x="11" y="28.6" width="26" height="3.2" rx="1.6"/>
+    <path d="M13.2 32.6h21.6l-2.3 5.6a2 2 0 0 1-1.85 1.25H17.35a2 2 0 0 1-1.85-1.25Z"/>
+  </g>
+  <path d="M15.6 35.4h16.8M20 32.8l1 6.4M28 32.8l-1 6.4M24 32.8v6.4" stroke="#0f2e1f" stroke-opacity="0.55" stroke-width="0.9" stroke-linecap="round"/>
+</svg>
