@@ -27,7 +27,9 @@ Pay with the SSLCommerz sandbox test cards or mobile banking test numbers.
 ## Key features
 
 - Three roles (User, Operator, Admin) with role based dashboards. Private routes are guarded by `src/proxy.ts` and again on the server, and a reload keeps a logged-in user on the same page.
-- BetterAuth with the MongoDB adapter: email and password login plus Google login. New operators wait for admin verification before they can post batches.
+- BetterAuth with the MongoDB adapter: email and password login plus Google login. Google sign in always creates a buyer (User) account. Farmer groups register as operators with the form and can post batches only after an admin approves them.
+- No admin sign up exists. An admin can promote an existing buyer account to admin from the Users page.
+- Notification bell in the navbar and dashboard: payment, new order, dispatch, delivery, cancellation, review and verification notices. Each notice goes only to the account and role it was meant for.
 - Public pages: home (hero, live stats, how it works, featured batches), batches with server side search, category and district filters, sort and 9 per page pagination (filters live in the URL), batch details with a countdown, progress bar and live price summary, about, AI assistant and a custom 404.
 - Buyer dashboard: orders with status filter, payment history, invoice download (PDF), rating and review after delivery.
 - Operator dashboard: statistics, add and edit batches (with AI description and price help), batch status buttons with confirmation, buyer list per batch.
