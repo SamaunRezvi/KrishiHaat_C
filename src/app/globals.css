@@ -2,8 +2,8 @@
 @import "tw-animate-css";
 
 @theme inline {
-  --font-sans: var(--font-body), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), var(--font-bangla), Georgia, serif;
+  --font-sans: "Times New Roman", Times, var(--font-bangla), serif;
+  --font-display: "Times New Roman", Times, var(--font-bangla), serif;
 }
 
 /* Not "inline" on purpose, so the .dark block below can swap the values. */
