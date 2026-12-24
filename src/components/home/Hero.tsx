@@ -6,7 +6,6 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BadgeCheck, ChevronDown } from "lucide-react";
 import { useLang } from "@/i18n/useLang";
-import type { Key } from "@/i18n/dictionary";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 const SLIDES = [
@@ -17,12 +16,6 @@ const SLIDES = [
   { src: "/hero/lychee.jpg", en: "Lychee ripening on the branch", bn: "ডালে পাকছে লিচু" },
 ];
 const SLIDE_MS = 6000;
-
-const CARDS: { photo: string; title: Key; text: Key }[] = [
-  { photo: "/home/farmer-smile.jpg", title: "hero.card1.title", text: "hero.card1.text" },
-  { photo: "/home/field-river.jpg", title: "hero.card2.title", text: "hero.card2.text" },
-  { photo: "/home/van-rider.jpg", title: "hero.card3.title", text: "hero.card3.text" },
-];
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 28 },
@@ -88,22 +81,22 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <motion.ul {...fade(0.35)} className="hidden gap-4 short:gap-3 lg:grid">
-          {CARDS.map(({ photo, title, text }, i) => (
-            <motion.li
-              key={title}
-              whileHover={{ x: -6 }}
-              className="flex gap-4 rounded-2xl border border-white/15 bg-forest-900/45 p-5 shadow-xl short:p-4 backdrop-blur-md"
-              style={{ marginLeft: `${i * 14}px` }}
-            >
-              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-mango-400/70"><Image src={photo} alt="" fill sizes="56px" className="object-cover" /></span>
-              <div>
-                <h2 className="font-sans text-base font-semibold">{t(title)}</h2>
-                <p className="mt-1 text-sm text-white/80">{t(text)}</p>
-              </div>
-            </motion.li>
-          ))}
-        </motion.ul>
+        <motion.div
+          {...fade(0.35)}
+          className="relative hidden lg:block"
+          animate={reduce ? { opacity: 1, y: 0 } : { opacity: 1, y: [0, -10, 0] }}
+          transition={reduce ? { duration: 0.6, delay: 0.35 } : { y: { duration: 6, repeat: Infinity, ease: "easeInOut" } }}
+        >
+          {/* SVG vector art, served as a plain image so it stays crisp and skips raster optimization. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/home/farm-3d.svg"
+            alt={lang === "bn" ? "কৃষিহাট খামারের ত্রিমাত্রিক দৃশ্য: ধানক্ষেত, আম গাছ, ফসলের ঝুড়ি আর ডেলিভারি ভ্যান" : "A 3D view of the KrishiHaat farm: paddy field, mango trees, a harvest basket and a delivery van"}
+            width={1440}
+            height={784}
+            className="w-full drop-shadow-2xl"
+          />
+        </motion.div>
       </div>
 
       <div className="container-page flex items-end justify-between gap-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] tiny:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
