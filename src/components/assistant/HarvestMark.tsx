@@ -1,13 +1,17 @@
-// A small harvest mark for the assistant: a sprout with two leaves and a fruit.
-// Leaves and stem take currentColor; the fruit keeps the mango accent.
+// Assistant mark: a chat bubble with a small leaf inside, so it reads as a
+// harvest helper you can talk to. The whole mark uses currentColor.
 export default function HarvestMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path d="M12 21v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M12 14c-1.8 0-5-1-5-4.3C9.7 9.2 12 10.6 12 14Z" fill="currentColor" />
-      <path d="M12 12.2c0-2.3 1.7-4.8 5-4.8 0 3.3-2.6 4.8-5 4.8Z" fill="currentColor" />
-      <circle cx="12" cy="6.3" r="3.1" fill="#f5b53f" />
-      <path d="M12 3.6c.9.3 1.3 1 1.3 1.8" stroke="#fff" strokeWidth="1.1" strokeLinecap="round" opacity="0.8" />
+      <path
+        d="M4 11.5C4 7.9 7.6 5 12 5s8 2.9 8 6.5-3.6 6.5-8 6.5c-.9 0-1.8-.1-2.6-.3L5 19.5l.9-3C4.7 15.3 4 13.5 4 11.5Z"
+        fill="currentColor"
+      />
+      <path
+        d="M12 14.2c-1.7 0-3-1.2-3-3 0-1.6 1.3-2.9 3-3.2-.1 1.1.2 2 .9 2.6.6.6 1.5.9 2.6.9-.3 1.7-1.6 2.9-3.5 2.7Z"
+        fill="#2f6b43"
+      />
+      <path d="M12 11.2v2.8" stroke="#2f6b43" strokeWidth="0.9" strokeLinecap="round" />
     </svg>
   );
 }
