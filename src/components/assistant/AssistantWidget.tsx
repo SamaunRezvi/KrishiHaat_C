@@ -81,10 +81,6 @@ export default function AssistantWidget() {
         whileTap={{ scale: 0.94 }}
         className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-[60] grid h-14 w-14 place-items-center rounded-full bg-forest-600 text-white shadow-lg shadow-forest-900/30 ring-1 ring-white/20 transition-colors hover:bg-forest-700"
       >
-        {/* Soft pulsing halo for a bit of depth. */}
-        {!reduce && !open && (
-          <span className="absolute inset-0 animate-ping rounded-full bg-forest-500/40" aria-hidden="true" />
-        )}
         <span className="relative">
           {open ? <X className="h-6 w-6" /> : <HarvestMark className="h-7 w-7" />}
         </span>
