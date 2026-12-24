@@ -79,7 +79,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-1 lg:hidden">
         {/* Below 420px the header has no room for both switches, so they move into the menu. */}
-        <div className="hidden items-center gap-1 min-[420px]:flex"><LanguageToggle label={false} /><ThemeToggle /></div>{user && <NotificationBell key={user.email} />}
+        <div className="hidden items-center gap-1 min-[420px]:flex"><LanguageToggle /><ThemeToggle /></div>{user && <NotificationBell key={user.email} />}
         <button className="rounded-lg p-2" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button></div>
@@ -87,10 +87,10 @@ export default function Navbar() {
 
       {open && (
         <div className="border-t border-line bg-paper lg:hidden">
-          <nav className="container-page flex flex-col gap-1 py-4" aria-label="Mobile">
-            <div className="flex items-center gap-2 px-1 pb-2 min-[420px]:hidden"><LanguageToggle /><ThemeToggle /></div>
+          <nav className="container-page flex flex-col items-center gap-1 py-4 text-center" aria-label="Mobile">
+            <div className="flex items-center justify-center gap-2 pb-2 min-[420px]:hidden"><LanguageToggle /><ThemeToggle /></div>
             {LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className={`rounded-xl px-4 py-3 text-sm font-medium ${active(l.href) ? "bg-forest-100 text-forest-700" : ""}`}>
+              <Link key={l.href} href={l.href} className={`w-full max-w-xs rounded-xl px-4 py-3 text-sm font-medium ${active(l.href) ? "bg-forest-100 text-forest-700" : ""}`}>
                 {t(l.key)}
               </Link>
             ))}

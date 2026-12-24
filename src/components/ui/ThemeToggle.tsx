@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 import { useLang } from "@/i18n/useLang";
 
@@ -11,7 +11,8 @@ const subscribe = (cb: () => void) => {
 };
 const read = () => document.documentElement.classList.contains("dark");
 
-// Same bordered pill as the language button, in the forest and mango colours of the site.
+// Same bordered pill as the language button: an icon that swaps with a small
+// rotate and fade, and the mode name beside it.
 export default function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, read, () => false);
   const { t } = useLang();
@@ -31,20 +32,23 @@ export default function ThemeToggle() {
       aria-label={t("theme.dark")}
       title={dark ? t("theme.toLight") : t("theme.toDark")}
       onClick={toggle}
-      className="relative inline-flex h-10 shrink-0 items-center gap-0.5 rounded-xl border border-line p-1 transition hover:bg-forest-500/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600"
+      className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-line px-2.5 text-sm font-medium text-forest-900 transition hover:bg-forest-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600"
     >
-      <motion.span
-        layout
-        transition={{ type: "spring", stiffness: 500, damping: 34 }}
-        className={`absolute top-1 h-8 w-8 rounded-lg shadow-sm ${dark ? "left-[calc(100%-2.25rem)] bg-forest-600" : "left-1 bg-mango-400"}`}
-        aria-hidden="true"
-      />
-      <span className={`relative z-10 grid h-8 w-8 place-items-center transition-colors ${dark ? "text-muted" : "text-forest-900"}`}>
-        <Sun className="h-4 w-4" />
+      <span className="relative grid h-[18px] w-[18px] place-items-center">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={dark ? "moon" : "sun"}
+            initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
+            animate={{ rotate: 0, opacity: 1, scale: 1 }}
+            exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
+            transition={{ duration: 0.2 }}
+            className="absolute inset-0 grid place-items-center"
+          >
+            {dark ? <Moon className="h-[18px] w-[18px] text-mango-400" /> : <Sun className="h-[18px] w-[18px] text-mango-500" />}
+          </motion.span>
+        </AnimatePresence>
       </span>
-      <span className={`relative z-10 grid h-8 w-8 place-items-center transition-colors ${dark ? "text-white" : "text-muted"}`}>
-        <Moon className="h-4 w-4" />
-      </span>
+      <span className="pr-0.5">{dark ? t("theme.labelDark") : t("theme.labelLight")}</span>
     </button>
   );
 }
