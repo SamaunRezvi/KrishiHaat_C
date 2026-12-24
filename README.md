@@ -154,4 +154,16 @@ Add this site's URL to `CLIENT_URL` on the server too, so CORS allows it.
 
 ## npm packages
 
-`next`, `react`, `react-dom`, `better-auth`, `mongodb`, `motion`, `sonner`, `lucide-react`, `recharts`, `jspdf`, `jsonwebtoken`, `clsx`, `class-variance-authority`, `tailwind-merge`, `radix-ui`, `tw-animate-css`, `tailwindcss`, `@tailwindcss/postcss`, `typescript`, `eslint`, `tsx`.
+| Package | What it does here |
+| :-- | :-- |
+| `next`, `react`, `react-dom` | App Router frontend and UI |
+| `better-auth`, `mongodb` | Email and Google auth with the MongoDB adapter |
+| `jsonwebtoken` | Signs the JWT the client sends to the API |
+| `motion` | Banner and card animations |
+| `recharts` | Revenue chart on the admin overview |
+| `sonner` | Toast notifications |
+| `lucide-react` | Icons |
+| `radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tw-animate-css` | shadcn/ui components and Tailwind helpers |
+| `jspdf` | Invoice PDF download for a paid order |
+| `tailwindcss`, `@tailwindcss/postcss` | Styling |
+| `typescript`, `tsx`, `eslint` | Type checking, scripts and linting |
