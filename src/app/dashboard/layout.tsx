@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Sidebar from "@/components/dashboard/Sidebar";
 import Topbar from "@/components/dashboard/Topbar";
 import Forbidden from "@/components/dashboard/Forbidden";
+import AssistantWidget from "@/components/assistant/AssistantWidget";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { dashboardPath, useCurrentUser } from "@/hooks/useCurrentUser";
 
@@ -54,6 +55,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <Topbar name={user.name} image={user.image} role={role} onMenu={() => setMobile(true)} />
         <main className="flex-1 p-4 sm:p-6 lg:p-8">{allowed ? children : <Forbidden role={role} />}</main>
       </div>
+      <AssistantWidget />
     </div>
   );
 }

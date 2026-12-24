@@ -3,21 +3,22 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { Send, X } from "lucide-react";
 import { toast } from "sonner";
 import ChatMessage, { type Msg } from "./ChatMessage";
+import HarvestMark from "./HarvestMark";
 import { api, errorMessage } from "@/lib/api";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useLang } from "@/i18n/useLang";
 
 // Floating Harvest Assistant: a button in the corner that opens a small chat.
-// Guests can type, but a buyer sign-in is required to get an answer, so a guest
-// gets a friendly greeting that points to sign-in instead of calling the API.
+// Any signed-in account can chat; a guest can type, but gets a friendly
+// greeting that points to sign-in instead of calling the API.
 export default function AssistantWidget() {
   const { t } = useLang();
-  const { user, role, loading } = useCurrentUser();
+  const { user, loading } = useCurrentUser();
   const reduce = useReducedMotion();
-  const canChat = Boolean(user) && role === "user";
+  const canChat = Boolean(user);
 
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -85,7 +86,7 @@ export default function AssistantWidget() {
           <span className="absolute inset-0 animate-ping rounded-full bg-forest-500/40" aria-hidden="true" />
         )}
         <span className="relative">
-          {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
+          {open ? <X className="h-6 w-6" /> : <HarvestMark className="h-7 w-7" />}
         </span>
       </motion.button>
 
@@ -104,7 +105,7 @@ export default function AssistantWidget() {
           >
             <header className="flex items-center gap-3 bg-forest-600 px-4 py-3 text-white">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15">
-                <Sparkles className="h-5 w-5 text-mango-300" />
+                <HarvestMark className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{t("widget.title")}</p>
