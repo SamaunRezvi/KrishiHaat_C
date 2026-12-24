@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Bot, Send, X } from "lucide-react";
+import { Send, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import ChatMessage, { type Msg } from "./ChatMessage";
 import { api, errorMessage } from "@/lib/api";
@@ -81,7 +81,7 @@ export default function AssistantWidget() {
         className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-[60] grid h-12 w-12 place-items-center rounded-full bg-forest-600 text-white shadow-lg shadow-forest-900/30 ring-1 ring-white/20 transition-colors hover:bg-forest-700 sm:h-14 sm:w-14"
       >
         <span className="relative">
-          {open ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Bot className="h-6 w-6 sm:h-7 sm:w-7" />}
+          {open ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Sparkles className="h-6 w-6 fill-current sm:h-7 sm:w-7" />}
         </span>
       </motion.button>
 
@@ -101,7 +101,7 @@ export default function AssistantWidget() {
           >
             <header className="flex items-center gap-3 bg-forest-600 px-4 py-3 text-white">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15">
-                <Bot className="h-5 w-5" />
+                <Sparkles className="h-5 w-5 fill-current" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{t("widget.title")}</p>
