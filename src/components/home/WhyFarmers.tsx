@@ -12,10 +12,11 @@ const POINTS: { photo: string; title: Key; text: Key }[] = [
 export default function WhyFarmers() {
   return (
     <section className="section bg-forest-900 text-white">
-      <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <div>
+      <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+        <div className="lg:pr-4">
           <h2 className="text-3xl font-semibold sm:text-4xl"><T k="home.why.title" /></h2>
-          <p className="mt-4 text-forest-100/85">
+          <span className="mt-4 block h-1 w-14 rounded-full bg-mango-400" aria-hidden="true" />
+          <p className="mt-5 text-lg leading-relaxed text-forest-100/85">
             <T k="why.text" />
           </p>
         </div>
