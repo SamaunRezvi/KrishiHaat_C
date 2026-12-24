@@ -30,11 +30,11 @@ In Bangladesh, mango, lychee, aromatic rice, honey and river fish often pass thr
 
 <div align="center">
 
-![A 3D render of the KrishiHaat farm: paddy field, scarecrow, harvest basket, crates of mango, a delivery van, mango trees and a farmhouse by the river](docs/readme-farm.webp)
+![A 3D illustration of a riverside farm in Bangladesh with a scarecrow in the rice field, mango trees, a red-roofed farmhouse and a green KrishiHaat delivery van](docs/readme-farm.svg)
 
 </div>
 
-A 3D scene of the platform, rendered with Three.js: the golden paddy with its scarecrow, the harvest basket that is also the KrishiHaat mark, crates of mango and the green van that carries the order to the buyer.
+The woven basket from the KrishiHaat logo sits beside crates of ripe mangoes ready for delivery.
 
 ## Three roles, one harvest
 
