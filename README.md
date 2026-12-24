@@ -23,6 +23,12 @@ In Bangladesh, mango, lychee, aromatic rice, honey and river fish often pass thr
 - Live API: https://krishihaat-s.onrender.com/api (health check at `/api/health`)
 - REST API repository: [KrishiHaat_S](https://github.com/SamaunRezvi/KrishiHaat_S)
 
+<div align="center">
+
+<img src="docs/readme-3d.svg" alt="A flat isometric crate of fresh produce on a green slab" width="440" />
+
+</div>
+
 ## Three roles, one harvest
 
 | Role | What they do |
