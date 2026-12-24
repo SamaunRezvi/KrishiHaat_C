@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bot, User } from "lucide-react";
+import { Sparkles, User } from "lucide-react";
 
 export interface Msg {
   role: "user" | "assistant";
@@ -19,13 +19,25 @@ function renderText(text: string) {
   );
 }
 
-export default function ChatMessage({ msg }: { msg: Msg }) {
+export default function ChatMessage({ msg, avatar }: { msg: Msg; avatar?: string }) {
   const mine = msg.role === "user";
   return (
     <div className={`flex gap-3 ${mine ? "flex-row-reverse" : ""}`}>
-      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${mine ? "bg-mango-500 text-forest-900" : "bg-forest-600 text-white"}`}>
-        {mine ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
-      </span>
+      {mine && avatar ? (
+        // Plain img with no-referrer, like the navbar avatar, so Google and
+        // ImgBB photos both load.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={avatar}
+          alt=""
+          referrerPolicy="no-referrer"
+          className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-mango-400"
+        />
+      ) : (
+        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${mine ? "bg-mango-500 text-forest-900" : "bg-forest-600 text-white"}`}>
+          {mine ? <User className="h-4 w-4" /> : <Sparkles className="h-4 w-4 fill-current" />}
+        </span>
+      )}
       <div className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${mine ? "bg-forest-600 text-white" : "bg-white ring-1 ring-line"}`}>
         {mine ? msg.text : renderText(msg.text)}
       </div>

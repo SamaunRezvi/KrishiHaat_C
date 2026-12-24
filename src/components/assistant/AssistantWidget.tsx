@@ -125,7 +125,7 @@ export default function AssistantWidget() {
                   </div>
                 </div>
               )}
-              {messages.map((m, i) => <ChatMessage key={i} msg={m} />)}
+              {messages.map((m, i) => <ChatMessage key={i} msg={m} avatar={user?.image ?? undefined} />)}
               {thinking && (
                 <div className="flex items-center gap-2 text-sm text-muted" role="status">
                   <span className="flex gap-1">
