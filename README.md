@@ -1,3 +1,5 @@
+![KrishiHaat animated banner: a delivery van, a harvest basket and drifting leaves on a forest green backdrop](docs/readme-hero.svg)
+
 <div align="center">
 
 # KrishiHaat Client
@@ -22,12 +24,6 @@ In Bangladesh, mango, lychee, aromatic rice, honey and river fish often pass thr
 - Live site: https://krishihaat-phi.vercel.app
 - Live API: https://krishihaat-s.onrender.com/api (health check at `/api/health`)
 - REST API repository: [KrishiHaat_S](https://github.com/SamaunRezvi/KrishiHaat_S)
-
-<div align="center">
-
-<img src="docs/readme-3d.svg" alt="A flat isometric crate of fresh produce on a green slab" width="440" />
-
-</div>
 
 ## Three roles, one harvest
 
