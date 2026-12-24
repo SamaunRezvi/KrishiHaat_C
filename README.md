@@ -1,5 +1,3 @@
-![KrishiHaat animated banner: a 3D farm island with a paddy field, mango trees, a scarecrow, a harvest basket and a delivery van, beside the four order steps](docs/readme-hero.svg)
-
 <div align="center">
 
 # KrishiHaat Client
@@ -8,7 +6,6 @@
 [![Live API](https://img.shields.io/badge/Live_API-0B2A1C?style=for-the-badge&logo=render&logoColor=white)](https://krishihaat-s.onrender.com/api/health)
 [![Server repository](https://img.shields.io/badge/Server_repo-0B2A1C?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SamaunRezvi/KrishiHaat_S)
 [![Demo accounts](https://img.shields.io/badge/Demo_accounts-F5B53F?style=for-the-badge&logoColor=0B2A1C)](#demo-accounts)
-[![3D tour](https://img.shields.io/badge/3D_tour-F5B53F?style=for-the-badge&logoColor=0B2A1C)](#a-tour-of-the-farm-in-3d)
 
 ## Pay for the harvest before it is picked
 
@@ -25,16 +22,6 @@ In Bangladesh, mango, lychee, aromatic rice, honey and river fish often pass thr
 - Live site: https://krishihaat-phi.vercel.app
 - Live API: https://krishihaat-s.onrender.com/api (health check at `/api/health`)
 - REST API repository: [KrishiHaat_S](https://github.com/SamaunRezvi/KrishiHaat_S)
-
-## The KrishiHaat farm in 3D
-
-<div align="center">
-
-![A 3D illustration of a riverside farm in Bangladesh with a scarecrow in the rice field, mango trees, a red-roofed farmhouse and a green KrishiHaat delivery van](docs/readme-farm.svg)
-
-</div>
-
-The woven basket from the KrishiHaat logo sits beside crates of ripe mangoes ready for delivery.
 
 ## Three roles, one harvest
 
@@ -163,10 +150,7 @@ Add this site's URL to `CLIENT_URL` on the server too, so CORS allows it.
 - `src/components`: shared UI, dashboard pieces and home sections
 - `src/lib`: API client, auth setup, types and helpers
 - `src/i18n`: English and Bangla text
-- `docs`: the README banner and the 3D tour
 
 ## npm packages
 
 `next`, `react`, `react-dom`, `better-auth`, `mongodb`, `motion`, `sonner`, `lucide-react`, `recharts`, `jspdf`, `jsonwebtoken`, `clsx`, `class-variance-authority`, `tailwind-merge`, `radix-ui`, `tw-animate-css`, `tailwindcss`, `@tailwindcss/postcss`, `typescript`, `eslint`, `tsx`.
-
-The README banner and 3D tour were rendered with `three` outside the app; it is not a dependency of the site.
