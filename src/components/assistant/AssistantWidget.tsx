@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Send, X } from "lucide-react";
+import { Bot, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import ChatMessage, { type Msg } from "./ChatMessage";
-import HarvestMark from "./HarvestMark";
 import { api, errorMessage } from "@/lib/api";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useLang } from "@/i18n/useLang";
@@ -79,10 +78,10 @@ export default function AssistantWidget() {
         transition={reduce ? {} : { duration: 4, repeat: Infinity, ease: "easeInOut" }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
-        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-[60] grid h-14 w-14 place-items-center rounded-full bg-forest-600 text-white shadow-lg shadow-forest-900/30 ring-1 ring-white/20 transition-colors hover:bg-forest-700"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-[60] grid h-12 w-12 place-items-center rounded-full bg-forest-600 text-white shadow-lg shadow-forest-900/30 ring-1 ring-white/20 transition-colors hover:bg-forest-700 sm:h-14 sm:w-14"
       >
         <span className="relative">
-          {open ? <X className="h-6 w-6" /> : <HarvestMark className="h-7 w-7" />}
+          {open ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Bot className="h-6 w-6 sm:h-7 sm:w-7" />}
         </span>
       </motion.button>
 
@@ -96,12 +95,13 @@ export default function AssistantWidget() {
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
             className="fixed z-[60] flex flex-col overflow-hidden bg-paper shadow-2xl ring-1 ring-line
-              inset-x-0 bottom-0 h-[82svh] rounded-t-2xl
-              sm:inset-x-auto sm:bottom-[max(5.5rem,env(safe-area-inset-bottom))] sm:right-6 sm:h-[32rem] sm:w-[23rem] sm:rounded-2xl"
+              inset-x-0 bottom-0 h-[85svh] max-h-[85svh] rounded-t-2xl
+              sm:inset-x-auto sm:bottom-[max(5.5rem,env(safe-area-inset-bottom))] sm:right-4 sm:h-[min(32rem,calc(100svh-7rem))] sm:w-[22rem] sm:rounded-2xl
+              md:right-6 md:w-[23rem]"
           >
             <header className="flex items-center gap-3 bg-forest-600 px-4 py-3 text-white">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15">
-                <HarvestMark className="h-5 w-5" />
+                <Bot className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{t("widget.title")}</p>
