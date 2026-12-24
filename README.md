@@ -74,13 +74,12 @@ Created by `npm run seed` in this repository. Testing only.
 
 | Role | Email | Password |
 | :-- | :-- | :-- |
+| Admin | admin@krishihaat.com | pkL8PU93r+ncs8a9 |
 | Operator (verified) | karim@krishihaat.com | Karim@123 |
 | Operator (verified) | rahima@krishihaat.com | Rahima@123 |
 | Operator (not verified) | matin@krishihaat.com | Matin@123 |
 | User (buyer) | buyer@krishihaat.com | Buyer@123 |
 | User (buyer) | buyer2@krishihaat.com | Buyer@123 |
-
-The admin login is not listed here because an admin has full control of the platform. It is shared privately with reviewers.
 
 Pay with the SSLCommerz sandbox test cards or mobile banking test numbers.
 
