@@ -77,9 +77,7 @@ Created by `npm run seed` in this repository. Testing only.
 | Admin | admin@krishihaat.com | pkL8PU93r+ncs8a9 |
 | Operator (verified) | karim@krishihaat.com | Karim@123 |
 | Operator (verified) | rahima@krishihaat.com | Rahima@123 |
-| Operator (not verified) | matin@krishihaat.com | Matin@123 |
 | User (buyer) | buyer@krishihaat.com | Buyer@123 |
-| User (buyer) | buyer2@krishihaat.com | Buyer@123 |
 
 Pay with the SSLCommerz sandbox test cards or mobile banking test numbers.
 
@@ -167,3 +165,7 @@ Add this site's URL to `CLIENT_URL` on the server too, so CORS allows it.
 | `jspdf` | Invoice PDF download for a paid order |
 | `tailwindcss`, `@tailwindcss/postcss` | Styling |
 | `typescript`, `tsx`, `eslint` | Type checking, scripts and linting |
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
